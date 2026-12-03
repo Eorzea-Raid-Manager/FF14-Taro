@@ -1,0 +1,88 @@
+# ===== 공통 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+*~
+
+# ===== 에디터 / IDE =====
+.idea/
+*.iml
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.project
+.classpath
+.settings/
+
+# ===== 비밀 정보 (절대 커밋 금지) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*serviceAccount*.json
+firebase-adminsdk*.json
+.secrets/
+
+# ===== Firebase =====
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
+firestore-debug.log
+database-debug.log
+pubsub-debug.log
+storage-debug.log
+.runtimeconfig.json
+emulator-data/
+
+# ===== Node / 프론트엔드 =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+.vite/
+.next/
+.nuxt/
+coverage/
+*.local
+
+# ===== Functions (Cloud Functions) =====
+functions/node_modules/
+functions/lib/
+functions/*.log
+
+# ===== Java / Spring Boot (필요 시 사용) =====
+target/
+*.class
+*.jar
+*.war
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== 이미지 원본·작업 파일 (용량 관리용, 필요 시 해제) =====
+# *.psd
+# *.ai
+# *.sketch
+
+# ===== 개인 메모 (필요 시 사용) =====
+memo/
+notes-private/

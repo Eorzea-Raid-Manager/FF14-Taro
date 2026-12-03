@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "version": 1,
+    "updated": "2026-12-03",
+    "basis": "원소 관계는 에오르제아 백과사전 위키(The Elements)의 순환·정복·복종 관계에 따름. 거리가 먼 세 쌍(번개-얼음, 불-물, 대지-바람)은 설정에 명시된 관계가 없어 별도 분류(far)로 둠.",
+    "changeNote": "초기 제안(바람-불 상생, 물-대지 상생, 얼음-번개 상충)은 게임 설정과 어긋나서 설정 기준으로 바꿈. 바람은 불을 꺼뜨리고(복종), 물은 대지를 깎는(정복) 관계임.",
+    "birthCycle": [
+      "lightning",
+      "fire",
+      "earth",
+      "ice",
+      "water",
+      "wind"
+    ],
+    "conquest": [
+      [
+        "earth",
+        "lightning"
+      ],
+      [
+        "water",
+        "earth"
+      ],
+      [
+        "lightning",
+        "water"
+      ]
+    ],
+    "submission": [
+      [
+        "wind",
+        "fire"
+      ],
+      [
+        "fire",
+        "ice"
+      ],
+      [
+        "ice",
+        "wind"
+      ]
+    ],
+    "elementLabel": {
+      "ice": "얼음",
+      "water": "물",
+      "wind": "바람",
+      "lightning": "번개",
+      "fire": "불",
+      "earth": "땅"
+    }
+  },
+  "types": {
+    "resonance": {
+      "label": "공명",
+      "title": "같은 결을 가진 사이",
+      "summary": "두 사람의 수호신이 같은 원소를 다스립니다. 말하지 않아도 통하는 부분이 많은 만큼, 같은 약점을 함께 겪기도 쉽습니다.",
+      "strengths": "서로의 반응을 빠르게 이해합니다.",
+      "care": "같은 방식으로 지치기 쉬우니 서로 다른 휴식 방법을 하나씩 알려 주세요.",
+      "topics": [
+        "요즘 둘 다 비슷하게 느끼는 것은 무엇인가요?",
+        "서로 닮았다고 생각하는 점과 다르다고 생각하는 점은요?",
+        "함께 새로 해 보고 싶은 일 하나는 무엇인가요?"
+      ]
+    },
+    "birth": {
+      "label": "상생",
+      "title": "한쪽이 다른 쪽을 낳는 사이",
+      "summary": "에오르제아의 원소에는 한 원소가 다음 원소를 낳는 순환이 있습니다. 두 사람은 그 순환에서 이어진 자리에 있어서, 한 사람의 변화가 다른 사람의 시작이 되기 쉽습니다.",
+      "strengths": "서로가 서로의 계기가 됩니다.",
+      "care": "주는 쪽만 지치지 않도록 받은 것을 말로 돌려주세요.",
+      "topics": [
+        "상대 덕분에 시작하게 된 일이 있나요?",
+        "내가 상대에게 더 해 주고 싶은 것은 무엇인가요?",
+        "앞으로 함께 키우고 싶은 것은 무엇인가요?"
+      ]
+    },
+    "tension": {
+      "label": "상극",
+      "title": "서로를 단련하는 사이",
+      "summary": "에오르제아의 원소에는 한 원소가 다른 원소를 다루는 관계가 있습니다. 두 사람 사이에도 한쪽이 다른 쪽을 흔들거나 받아내는 장면이 생길 수 있습니다. 이긴다 진다의 문제가 아니라 서로의 균형을 잡아 주는 관계입니다.",
+      "strengths": "서로에게 부족한 부분을 가장 분명히 보여 줍니다.",
+      "care": "강하게 말하는 쪽은 속도를 늦추고, 받는 쪽은 불편함을 미루지 말고 말해 주세요.",
+      "topics": [
+        "상대의 말이나 행동에서 불편했던 순간이 있었나요?",
+        "서로에게 바라는 방식은 어떻게 다른가요?",
+        "다툰 뒤에 가장 도움이 되는 방법은 무엇인가요?"
+      ]
+    },
+    "far": {
+      "label": "먼 사이",
+      "title": "서로의 세계가 먼 사이",
+      "summary": "두 사람의 원소는 에오르제아의 상성 관계에서 직접 이어져 있지 않습니다. 서로가 낯선 만큼 오해도 생기지만, 배울 점도 많습니다.",
+      "strengths": "새로운 관점을 가장 많이 얻을 수 있습니다.",
+      "care": "상대의 방식을 틀렸다고 보지 말고 다르다고 먼저 말해 주세요.",
+      "topics": [
+        "내가 당연하게 생각하는 습관 중 상대에게 낯설 만한 것은 무엇인가요?",
+        "상대의 방식 중 배우고 싶은 점은 무엇인가요?",
+        "서로의 속도를 맞추려면 무엇이 필요할까요?"
+      ]
+    }
+  },
+  "pairs": [
+    {
+      "a": "ice",
+      "b": "ice",
+      "type": "resonance",
+      "flavor": "고요한 시간을 함께 견딜 수 있는 사이입니다. 감정 표현이 늦어지는 점만 서로 챙기세요."
+    },
+    {
+      "a": "water",
+      "b": "water",
+      "type": "resonance",
+      "flavor": "감정이 서로에게 잘 번지는 사이입니다. 기쁨도 걱정도 함께 커집니다."
+    },
+    {
+      "a": "wind",
+      "b": "wind",
+      "type": "resonance",
+      "flavor": "서로에게 자유를 주는 사이입니다. 각자 흩어지지 않도록 만날 약속은 정해 두세요."
+    },
+    {
+      "a": "lightning",
+      "b": "lightning",
+      "type": "resonance",
+      "flavor": "속도와 열기가 같은 사이입니다. 다투면 빨리 번지니 멈추는 신호를 정해 두세요."
+    },
+    {
+      "a": "fire",
+      "b": "fire",
+      "type": "resonance",
+      "flavor": "뜨겁게 시작해 크게 번질 수 있는 사이입니다. 서로 지치지 않게 쉬는 시간을 두세요."
+    },
+    {
+      "a": "earth",
+      "b": "earth",
+      "type": "resonance",
+      "flavor": "느리지만 단단히 쌓이는 사이입니다. 변화가 필요할 때는 한 사람이 먼저 움직여 보세요."
+    },
+    {
+      "a": "lightning",
+      "b": "fire",
+      "type": "birth",
+      "flavor": "번개가 내리치면 불이 일어납니다. 한 사람의 갑작스러운 아이디어가 다른 사람의 열정에 불을 붙입니다.",
+      "direction": [
+        "lightning",
+        "fire"
+      ]
+    },
+    {
+      "a": "fire",
+      "b": "earth",
+      "type": "birth",
+      "flavor": "불이 지나간 자리에 땅이 남습니다. 한 사람의 열정이 다른 사람의 기반이 됩니다.",
+      "direction": [
+        "fire",
+        "earth"
+      ]
+    },
+    {
+      "a": "earth",
+      "b": "ice",
+      "type": "birth",
+      "flavor": "땅이 냉기를 품어 얼음이 됩니다. 한 사람의 안정이 다른 사람의 침착함을 길러 줍니다.",
+      "direction": [
+        "earth",
+        "ice"
+      ]
+    },
+    {
+      "a": "ice",
+      "b": "water",
+      "type": "birth",
+      "flavor": "얼음이 녹아 물이 됩니다. 한 사람의 굳은 마음이 다른 사람 곁에서 풀립니다.",
+      "direction": [
+        "ice",
+        "water"
+      ]
+    },
+    {
+      "a": "water",
+      "b": "wind",
+      "type": "birth",
+      "flavor": "물이 안개로 올라 바람이 됩니다. 한 사람의 감정이 다른 사람에게 가벼운 움직임이 됩니다.",
+      "direction": [
+        "water",
+        "wind"
+      ]
+    },
+    {
+      "a": "wind",
+      "b": "lightning",
+      "type": "birth",
+      "flavor": "바람이 구름을 모아 번개를 만듭니다. 한 사람의 흐름이 다른 사람의 결단을 부릅니다.",
+      "direction": [
+        "wind",
+        "lightning"
+      ]
+    },
+    {
+      "a": "earth",
+      "b": "lightning",
+      "type": "tension",
+      "flavor": "땅이 번개를 받아 땅속으로 흘려보냅니다. 한 사람이 다른 사람의 격한 순간을 안정시켜 줄 수 있습니다.",
+      "direction": [
+        "earth",
+        "lightning"
+      ],
+      "group": "conquest"
+    },
+    {
+      "a": "water",
+      "b": "earth",
+      "type": "tension",
+      "flavor": "물이 땅을 깎습니다. 한 사람의 감정이 다른 사람의 단단한 기준을 서서히 흔듭니다.",
+      "direction": [
+        "water",
+        "earth"
+      ],
+      "group": "conquest"
+    },
+    {
+      "a": "lightning",
+      "b": "water",
+      "type": "tension",
+      "flavor": "번개가 물을 끓입니다. 한 사람의 강한 자극이 다른 사람의 감정을 크게 움직입니다.",
+      "direction": [
+        "lightning",
+        "water"
+      ],
+      "group": "conquest"
+    },
+    {
+      "a": "wind",
+      "b": "fire",
+      "type": "tension",
+      "flavor": "바람이 불을 꺼뜨립니다. 한 사람의 한마디가 다른 사람의 열정을 식힐 수 있으니 말을 고르세요.",
+      "direction": [
+        "wind",
+        "fire"
+      ],
+      "group": "submission"
+    },
+    {
+      "a": "fire",
+      "b": "ice",
+      "type": "tension",
+      "flavor": "불이 얼음을 녹입니다. 한 사람의 온기가 다른 사람의 닫힌 마음을 열 수 있습니다.",
+      "direction": [
+        "fire",
+        "ice"
+      ],
+      "group": "submission"
+    },
+    {
+      "a": "ice",
+      "b": "wind",
+      "type": "tension",
+      "flavor": "얼음이 바람을 막습니다. 한 사람의 신중함이 다른 사람의 충동을 멈추게 합니다.",
+      "direction": [
+        "ice",
+        "wind"
+      ],
+      "group": "submission"
+    },
+    {
+      "a": "lightning",
+      "b": "ice",
+      "type": "far",
+      "flavor": "번개와 얼음은 움직이는 속도가 크게 다릅니다. 낯선 만큼 서로에게 배울 것이 많습니다."
+    },
+    {
+      "a": "fire",
+      "b": "water",
+      "type": "far",
+      "flavor": "불과 물은 서로 다른 온도에서 움직입니다. 감정을 다루는 방식의 차이를 먼저 알아 두세요."
+    },
+    {
+      "a": "earth",
+      "b": "wind",
+      "type": "far",
+      "flavor": "땅과 바람은 머무는 법과 떠나는 법이 다릅니다. 서로의 속도를 존중하세요."
+    }
+  ],
+  "polarity": {
+    "astral": [
+      "wind",
+      "lightning",
+      "fire"
+    ],
+    "umbral": [
+      "earth",
+      "ice",
+      "water"
+    ],
+    "rule": {
+      "same": "두 사람의 원소가 같은 결(둘 다 밝은 결 또는 둘 다 어두운 결)에 속합니다. 분위기가 비슷해 처음부터 편안하게 느끼기 쉽습니다.",
+      "mixed": "한 사람은 밝은 결, 다른 한 사람은 어두운 결의 원소입니다. 서로의 반대편 결이라 낯설지만 보완하기 좋습니다."
+    },
+    "note": "원소 자체의 성질(바람·번개·불은 밝은 결, 땅·얼음·물은 어두운 결)은 에오르제아 백과사전 기준. 한국어판 용어(성/영 등)는 확인 필요해서 화면에는 '밝은 결/어두운 결'로 표기."
+  },
+  "bonds": [
+    {
+      "a": 2,
+      "b": 9,
+      "kind": "sibling",
+      "text": "메느피나와 아제마는 같은 부모에게서 태어난 자매입니다. 낮과 밤처럼 다르지만 한 하늘을 나눠 쓰는 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 3,
+      "b": 9,
+      "kind": "partners",
+      "text": "살리아크와 아제마는 리믈렌과 노피카를 함께 낳았습니다. 지식과 따뜻함이 만나 두 길을 연 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 3,
+      "b": 5,
+      "kind": "parent",
+      "text": "살리아크는 리믈렌의 아버지입니다. 배운 것을 길로 바꾸는 이야기가 이어집니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 3,
+      "b": 11,
+      "kind": "parent",
+      "text": "살리아크는 노피카의 아버지입니다. 지식이 생명을 키우는 힘과 이어집니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 9,
+      "b": 5,
+      "kind": "parent",
+      "text": "아제마는 리믈렌의 어머니입니다. 빛이 길을 밝히는 이야기입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 9,
+      "b": 11,
+      "kind": "parent",
+      "text": "아제마는 노피카의 어머니입니다. 빛이 생명을 키우는 이야기입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 5,
+      "b": 11,
+      "kind": "sibling",
+      "text": "리믈렌과 노피카는 자매입니다. 바다를 건너는 길잡이와 땅을 채우는 생명이 한 뿌리에서 나왔습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 4,
+      "b": 12,
+      "kind": "partners",
+      "text": "니메이아와 알디크는 아제마와 메느피나를 함께 낳았습니다. 실과 무게가 만나 해와 달을 이었습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 4,
+      "b": 9,
+      "kind": "parent",
+      "text": "니메이아는 아제마를 낳았습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 4,
+      "b": 2,
+      "kind": "parent",
+      "text": "니메이아는 메느피나를 낳았습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 12,
+      "b": 9,
+      "kind": "parent",
+      "text": "알디크는 아제마를 낳았습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 12,
+      "b": 2,
+      "kind": "parent",
+      "text": "알디크는 메느피나를 낳았습니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 4,
+      "b": 8,
+      "kind": "creator",
+      "text": "니메이아는 넘치는 창조를 바로잡으려 랄거를 만들었습니다. 만든 이와 부수는 이가 균형을 위해 이어진 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 6,
+      "b": 10,
+      "kind": "creator",
+      "text": "오쉬온은 날달을 마그마로 빚었습니다. 방랑하는 이와 끝을 돌보는 이가 이어진 사이입니다.",
+      "src": "EE",
+      "confidence": "high",
+      "note": "자료에 따라 형제로 서술됨. 문장에서는 '빚었다'만 사용."
+    },
+    {
+      "a": 1,
+      "b": 7,
+      "kind": "companions",
+      "text": "할로네와 비레고는 소용돌이에서 함께 나타나 열두 신을 완성했습니다. 싸우는 힘과 만드는 힘이 함께 온 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 1,
+      "b": 11,
+      "kind": "tension",
+      "text": "할로네의 전쟁은 노피카의 피조물을 죽였습니다. 지키려는 힘과 키우려는 마음 사이의 긴 이야기가 있는 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 10,
+      "b": 11,
+      "kind": "soothing",
+      "text": "날달은 노피카의 분노를 달래기 위해 만들어졌습니다. 상처와 위로가 이어진 사이입니다.",
+      "src": "EE",
+      "confidence": "high"
+    },
+    {
+      "a": 2,
+      "b": 6,
+      "kind": "lovers",
+      "text": "메느피나와 오쉬온은 연인으로 전해집니다. 기다리는 이와 떠도는 이의 이야기입니다.",
+      "src": "FAN",
+      "confidence": "medium",
+      "note": "팬위키·기사 기준. 공식 자료로 재확인 필요."
+    }
+  ],
+  "sameGuardian": {
+    "text": "같은 수호신의 아래에서 태어난 두 사람입니다. 서로를 거울처럼 보게 되는 사이입니다.",
+    "kind": "same_guardian"
+  },
+  "output": {
+    "order": [
+      "type.title",
+      "pair.flavor",
+      "type.summary",
+      "polarity",
+      "bond(있으면)",
+      "type.topics(3)",
+      "type.care",
+      "면책 한 줄"
+    ],
+    "scoring": "점수는 쓰지 않음. 관계 유형과 대화 주제로 표현.",
+    "disclaimer": "궁합은 재미와 대화를 위한 것이며 관계를 판단하는 근거가 아닙니다."
+  }
+}

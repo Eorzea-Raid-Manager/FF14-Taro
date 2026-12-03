@@ -1,0 +1,187 @@
+{
+  "note": "메이저 22장 배정(2026-12-03). spoilerLevel 0=신생, 1=창천~홍련, 2=칠흑, 3=효월 이후(잠정). 인물 설명은 기억 기준이라 게임 내 대조 필요.",
+  "spoilerLevels": {
+    "0": "신생",
+    "1": "창천~홍련",
+    "2": "칠흑",
+    "3": "효월 이후"
+  },
+  "cards": [
+    {
+      "num": 0,
+      "major": "바보",
+      "target": "오쉬온",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 1,
+      "major": "마법사",
+      "target": "비레고",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 2,
+      "major": "여사제",
+      "target": "살리아크",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": "신생 시점 설정 위주"
+    },
+    {
+      "num": 3,
+      "major": "여제",
+      "target": "노피카",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 4,
+      "major": "황제",
+      "target": "에메트셀크",
+      "kind": "npc",
+      "spoilerLevel": 2,
+      "note": "에메트셀크: 신생 때 솔루스로 처음 나오고 칠흑의 주요 적대자. 칠흑 이후 내용으로 분류"
+    },
+    {
+      "num": 5,
+      "major": "교황",
+      "target": "루이수아",
+      "kind": "npc",
+      "spoilerLevel": 0,
+      "note": "신생 인물"
+    },
+    {
+      "num": 6,
+      "major": "연인",
+      "target": "알피노와 알리제",
+      "kind": "npc",
+      "spoilerLevel": 0,
+      "note": "신생 인물(쌍둥이 남매)"
+    },
+    {
+      "num": 7,
+      "major": "전차",
+      "target": "할로네",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 8,
+      "major": "힘",
+      "target": "빛의 전사",
+      "kind": "player",
+      "spoilerLevel": 0,
+      "note": "모험가. 해석은 플레이어 시점의 이야기로"
+    },
+    {
+      "num": 9,
+      "major": "은둔자",
+      "target": "위리앙제",
+      "kind": "npc",
+      "spoilerLevel": 3,
+      "note": "위리앙제: 칠흑에 처음 등장, 효월에서 핵심 내용(희생)이 드러남. 효월 이후로 분류"
+    },
+    {
+      "num": 10,
+      "major": "운명의 수레바퀴",
+      "target": "니메이아",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 11,
+      "major": "정의",
+      "target": "라우반",
+      "kind": "npc",
+      "spoilerLevel": 0,
+      "note": "라우반: 신생 인물(알라미고 출신 검투사 장군). 후보 카느 에 센나"
+    },
+    {
+      "num": 12,
+      "major": "매달린 사람",
+      "target": "오르슈팡",
+      "kind": "npc",
+      "spoilerLevel": 1,
+      "note": "오르슈팡(Haurchefant): 신생 때 처음 등장, 창천에서 큰 스포일러. 후보 아르버트는 확인하지 못함"
+    },
+    {
+      "num": 13,
+      "major": "죽음",
+      "target": "날달",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": "하이델린 안은 효월 스포일러라 신 카드로 유지"
+    },
+    {
+      "num": 14,
+      "major": "절제",
+      "target": "그라하 티아",
+      "kind": "npc",
+      "spoilerLevel": 2,
+      "note": "그라하 티아: 크리스탈 타워(2.1)에서 처음 등장했지만 핵심 설정은 칠흑 이후. 칠흑으로 분류"
+    },
+    {
+      "num": 15,
+      "major": "악마",
+      "target": "이프리트",
+      "kind": "primal",
+      "spoilerLevel": 0,
+      "note": "불의 원시신. 불꽃과 욕망, 유혹의 상징이라 악마 카드에 맞음. 신생 시점 내용. 한국어 표기 확인 필요"
+    },
+    {
+      "num": 16,
+      "major": "탑",
+      "target": "랄거",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 17,
+      "major": "별",
+      "target": "리믈렌",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 18,
+      "major": "달",
+      "target": "메느피나",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 19,
+      "major": "태양",
+      "target": "아제마",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    },
+    {
+      "num": 20,
+      "major": "심판",
+      "target": "에울로기아",
+      "kind": "myth",
+      "spoilerLevel": 3,
+      "note": "에울로기아: 효월 6.5 레이드 타레이아의 마지막 보스. 열두 신이 하나로 합쳐진 모습이라 심판 카드에 맞음. 해석은 확인 후 작성"
+    },
+    {
+      "num": 21,
+      "major": "세계",
+      "target": "알디크",
+      "kind": "god",
+      "spoilerLevel": 0,
+      "note": ""
+    }
+  ]
+}
