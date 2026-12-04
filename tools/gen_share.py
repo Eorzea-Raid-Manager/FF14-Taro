@@ -62,7 +62,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1200, "height": 630})
     pg.goto(SRC.resolve().as_uri())
-    data = pg.evaluate("""() => CARDS.map(c => ({id:c.id,name:c.name,role:c.role,major:c.major,num:c.num,lv:c.lv,el:c.el,myth:c.myth,
+    data = pg.evaluate("""() => CARDS.map(c => ({id:c.id,name:c.name,role:c.role,major:c.major,num:c.num,lv:c.lv,el:c.el,kind:c.kind,myth:c.myth,
         kw:c.kw.up, svg: medallion(c).replace(/currentColor/g, EL[c.el].color)}))""")
     back = pg.evaluate("""() => '<svg viewBox="0 0 200 330" fill="none" stroke="#b79a5c" stroke-width="1">'+backArt(100,165,62,true)+'</svg>'""")
     colors = pg.evaluate("() => Object.fromEntries(Object.entries(EL).map(([k,v])=>[k,v.color]))")
@@ -71,7 +71,7 @@ with sync_playwright() as p:
         pg.screenshot(path=str(PUB / "og" / name))
     for c in data:
         if c["lv"] == 0:
-            shot(f"{c['id']}.png", c=colors[c["el"]], svg=c["svg"], n=c["num"], h=c["name"], r=f"{c['role']} · {c['major']}", k=" · ".join(c["kw"]))
+            shot(f"{c['id']}.png", c=colors[c["el"]], svg=c["svg"], n=(c["num"] or c["major"]), h=c["name"], r=(c["role"] if c["kind"] in ("minor","primal") else f"{c['role']} · {c['major']}"), k=" · ".join(c["kw"]))
     shot("spoiler.png", c="#b79a5c", svg=back.replace("viewBox=\"0 0 200 330\"", "viewBox=\"0 20 200 290\""), n="?", h="스포일러가 포함된 카드", r="이야기를 어디까지 보셨나요?", k="진행도에 맞춰 열립니다")
     shot("default.png", c="#b79a5c", svg=back.replace("viewBox=\"0 0 200 330\"", "viewBox=\"0 20 200 290\""), n="TWELVE TAROT", h="별의 기록원", r="파이널판타지14 팬 제작 · 비상업 · 무료", k="오늘의 카드 · 내 수호신 · 궁합")
     gods = pg.evaluate("""() => gods.map(c => ({m:c.month,id:c.id,role:c.role,num:c.num,name:c.name,el:c.el,svg: medallion(c).replace(/currentColor/g, EL[c.el].color)}))""")
@@ -105,7 +105,8 @@ h1{font:600 56px/1.2 "Noto Serif CJK KR",serif;margin:8px 0 0}
     b.close()
 
 (PUB / "app" / "index.html").write_text(page, encoding="utf-8")
-rows = "".join(f'<li><a href="/app/?c={x["id"]}"><span class="num">{html.escape(str(x["num"]))}</span><span><strong>{html.escape(x["name"])}</strong><small>{html.escape(x["role"])}</small></span><span class="el">{html.escape(ELKO[x["el"]])}</span></a></li>' for x in gods)
+ELC = {"얼음": "#a9cbd6", "물": "#7fa6c4", "바람": "#9fc2a4", "번개": "#d9c46a", "불": "#cf7a55", "땅": "#a98f6a"}
+rows = "".join(f'<li><a href="/app/?c={x["id"]}" style="--c:{ELC.get(ELKO[x["el"]], "#b69a65")}"><span class="mo">{n:02d}</span><strong>{html.escape(x["name"])}</strong><small>{html.escape(x["role"])}</small><span class="el">{html.escape(ELKO[x["el"]])}</span></a></li>' for n, x in enumerate(gods, 1))
 land = LANDING.read_text(encoding="utf-8").replace("<!--GODS-->", rows).replace("<!--OG-->", home)
 (PUB / "index.html").write_text(land, encoding="utf-8")
 for c in data:
@@ -143,3 +144,33 @@ for i, j, na, nb, lab, ti, fl in pairs_meta:
 <script>location.replace("/app/?compat={i}-{j}");</script></body></html>
 """, encoding="utf-8")
 print("완료:", len(data), "장,", len(pairs_meta), "궁합,", SITE)
+
+
+# ---- 후처리: canonical, 안내 페이지 OG, sitemap, robots ----
+import re as _re
+SITE_URL = SITE
+def _url(rel):
+    return SITE_URL + "/" + ("" if rel == "index.html" else rel[: -len("index.html")])
+LEGAL = {
+    "notice/index.html": ("팬 제작 고지 · 별의 기록원", "별의 기록원은 파이널판타지14 팬이 만든 비상업 비공식 서비스입니다. 저작권·상표 표기와 이용 안내."),
+    "privacy/index.html": ("개인정보 처리방침 · 별의 기록원", "생일과 뽑은 결과를 서버에 저장하지 않는 서비스입니다. 기기 안에서만 처리하는 정보와 운영자 안내."),
+    "contact/index.html": ("문의 · 별의 기록원", "별의 기록원 운영자에게 문의하는 방법을 안내합니다."),
+}
+for f in sorted(PUB.glob("**/index.html")):
+    rel = f.relative_to(PUB).as_posix()
+    t = f.read_text(encoding="utf-8"); add = ""
+    if 'rel="canonical"' not in t:
+        add += f'<link rel="canonical" href="{_url(rel)}">'
+    if rel in LEGAL and 'property="og:title"' not in t:
+        ti, de = LEGAL[rel]
+        add += (f'<meta property="og:type" content="website"><meta property="og:site_name" content="별의 기록원">'
+                f'<meta property="og:title" content="{ti}"><meta property="og:description" content="{de}">'
+                f'<meta property="og:url" content="{_url(rel)}"><meta property="og:image" content="{SITE_URL}/og/default.png">'
+                f'<meta name="twitter:card" content="summary_large_image">')
+    if add:
+        f.write_text(t.replace("</head>", add + "</head>", 1), encoding="utf-8")
+urls = ["index.html", "app/index.html", "notice/index.html", "privacy/index.html", "contact/index.html"]
+urls += [f"c/{c['id']}/index.html" for c in data if c["lv"] == 0]
+(PUB / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{_url(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+(PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+print("후처리 완료: canonical, 안내 OG, sitemap", len(urls))

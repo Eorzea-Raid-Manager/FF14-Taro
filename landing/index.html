@@ -18,7 +18,7 @@ if (/[?&](c|compat)=/.test(location.search)) location.replace("/app/" + location
   --ink: #101522;
   --navy: #171f32;
   --gold: #b69a65;
-  --muted-gold: #8f7952;
+  --muted-gold: #a38d62;
   --parchment: #d8cbaf;
   --ivory: #e8e0d0;
   --gray: #8a8f9b;
@@ -157,6 +157,27 @@ footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; ga
 }
 @media (max-width: 420px) { .facts { grid-template-columns: 1fr; } .gods a { grid-template-columns: 44px 1fr 52px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+
+/* 보강: 머리말 이중선, 읽기 쉬운 보조 글자, 채움 시작 버튼, 열두 신 표 */
+.top { border-bottom: 3px double var(--line); }
+.intro { color: #bdbab2; font-size: 15.5px; }
+.actions p, .sub, .sec .lead, .note p, .fbrand p, .legal, .rows small, .facts dt, .hindex, .edition, .brand small, .figure figcaption { color: #9ea2ad; }
+.go { width: auto; gap: 2.2rem; padding: 1rem 1.6rem; background: var(--gold); color: var(--ink); border: 0; letter-spacing: .06em; }
+.go:hover, .go:focus-visible { width: auto; background: #c8ab6c; color: var(--ink); }
+.sec { padding-block: clamp(3.5rem,8vw,7rem); }
+.ledger { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.ledger li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ledger a { position: relative; display: grid; grid-template-columns: 2.2em 1fr auto; grid-template-areas: "mo n el" "mo r r"; column-gap: .6rem; align-items: baseline; padding: 1rem 1rem 1.05rem; transition: background .2s; }
+.ledger a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--c); }
+.ledger a:hover, .ledger a:focus-visible { background: rgba(216,203,175,.04); }
+.ledger .mo { grid-area: mo; color: var(--muted-gold); font: 400 15px var(--display); }
+.ledger strong { grid-area: n; font-size: 16px; font-weight: 500; }
+.ledger small { grid-area: r; margin-top: .15rem; color: #9ea2ad; font: 12.5px var(--ui); }
+.ledger .el { grid-area: el; color: var(--c); font: 12px var(--ui); }
+@media (max-width: 900px) { .ledger { grid-template-columns: repeat(2,1fr); } .ledger a { grid-template-columns: 1fr auto; grid-template-areas: "n el" "r r"; padding: .9rem .8rem .95rem 1rem; } .ledger .mo { display: none; } }
+
+.links a, .more, .hcta, .go { position: relative; }
+.links a::after, .more::after, .hcta::after { content: ""; position: absolute; inset: -12px -8px; }
 </style>
 </head>
 <body>
@@ -210,7 +231,7 @@ footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; ga
 <section class="sec" id="archive" aria-labelledby="a-t">
   <div><p class="eyebrow"><span>Twelve Guardians</span></p><h2 id="a-t">열두 신의 기록</h2><p class="lead">달마다 한 분의 신이 지켜봅니다. 인물 카드 10장은 이야기를 어디까지 보셨는지에 맞춰 열립니다.</p></div>
   <div>
-    <ul class="rows gods"><!--GODS--></ul>
+    <ol class="ledger"><!--GODS--></ol>
     <a class="more" href="/app/">전체 22장 보기 <span aria-hidden="true">↗</span></a>
   </div>
 </section>

@@ -24,3 +24,6 @@ table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 1
 th, td { border-top: 1px solid var(--line); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }
 th { color: var(--dim); font-weight: 400; width: 8.5em; }
 @media (max-width: 480px) { .top { flex-direction: column; gap: 10px; } }
+
+.top a, footer a { position: relative; }
+.top a::after, footer a::after { content: ""; position: absolute; inset: -12px -8px; }
