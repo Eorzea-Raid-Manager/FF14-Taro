@@ -1,724 +1,260 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>열두 신 타로</title>
-<meta name="description" content="파이널판타지14 열두 신으로 보는 오늘의 카드. 팬이 만든 비상업 무료 서비스입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>별의 기록원 · 파이널판타지14 열두 신 타로</title>
+<meta name="theme-color" content="#101522">
+<meta name="description" content="파이널판타지14 열두 신으로 읽는 오늘의 카드, 내 수호신, 궁합. 팬이 만든 비상업 무료 서비스입니다.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="열두 신 타로">
-<meta property="og:title" content="열두 신 타로">
-<meta property="og:description" content="파이널판타지14 열두 신으로 보는 오늘의 카드. 팬이 만든 비상업 무료 서비스입니다.">
-<meta property="og:image" content="https://twelve-taro.web.app/og/default.png">
-<meta property="og:url" content="https://twelve-taro.web.app/">
+<meta property="og:site_name" content="별의 기록원">
+<meta property="og:title" content="별의 기록원">
+<meta property="og:description" content="파이널판타지14 열두 신으로 읽는 오늘의 카드, 내 수호신, 궁합. 팬이 만든 비상업 무료 서비스입니다.">
+<meta property="og:image" content="https://ff14-tarot.web.app/og/default.png">
+<meta property="og:url" content="https://ff14-tarot.web.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="열두 신 타로">
-<meta name="twitter:description" content="파이널판타지14 열두 신으로 보는 오늘의 카드. 팬이 만든 비상업 무료 서비스입니다.">
-<meta name="twitter:image" content="https://twelve-taro.web.app/og/default.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<meta name="twitter:title" content="별의 기록원">
+<meta name="twitter:description" content="파이널판타지14 열두 신으로 읽는 오늘의 카드, 내 수호신, 궁합. 팬이 만든 비상업 무료 서비스입니다.">
+<meta name="twitter:image" content="https://ff14-tarot.web.app/og/default.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>
+/* 공유 링크로 들어온 경우(옛 주소 형태 포함)에는 소개 화면을 건너뛰고 바로 앱으로 보냅니다. */
+if (/[?&](c|compat)=/.test(location.search)) location.replace("/app/" + location.search);
+</script>
 <style>
-/* 레이아웃: 왼쪽 글, 오른쪽 카드 한 장. 모바일에서는 카드가 먼저. 색은 밤색, 황동, 회백 세 가지에 원소색 하나. */
 :root {
-  --night: #0d1117;
-  --night-2: #151b24;
-  --ink: #e8e3d4;
-  --dim: #8d919b;
-  --brass: #b79a5c;
-  --line: rgba(183,154,92,.28);
-  --el: #b79a5c;
-  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
-  --sans: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   color-scheme: dark;
+  --ink: #101522;
+  --navy: #171f32;
+  --gold: #b69a65;
+  --muted-gold: #8f7952;
+  --parchment: #d8cbaf;
+  --ivory: #e8e0d0;
+  --gray: #8a8f9b;
+  --line: rgba(182,154,101,.28);
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
+  --display: "Cormorant Garamond", "Noto Serif KR", "Nanum Myeongjo", serif;
+  --caps: "Cinzel", "Noto Serif KR", serif;
+  --ui: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--night); color: var(--ink); }
-body { font-family: var(--sans); word-break: keep-all; overflow-wrap: break-word; line-height: 1.75; min-height: 100%; -webkit-font-smoothing: antialiased; }
-#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-.wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 28px 20px 56px; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 320px; background: var(--ink); color: var(--ivory); font-family: var(--serif); word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, dl, dd, figure { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(rgba(232,224,208,.022) 1px, transparent 1px), linear-gradient(90deg, rgba(232,224,208,.016) 1px, transparent 1px);
+  background-size: 96px 96px; }
+.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(circle at 14% 17%, rgba(232,224,208,.4) 0 1px, transparent 1.5px), radial-gradient(circle at 79% 12%, rgba(182,154,101,.25) 0 1px, transparent 1.5px), radial-gradient(circle at 68% 63%, rgba(232,224,208,.18) 0 1px, transparent 1.5px), radial-gradient(circle at 24% 76%, rgba(182,154,101,.2) 0 1px, transparent 1.5px);
+  background-size: 370px 310px, 420px 360px, 510px 430px, 460px 390px; }
+.skip { position: fixed; top: 1rem; left: 1rem; z-index: 100; padding: .65rem 1rem; background: var(--ivory); color: var(--ink); font: 13px var(--ui); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+:focus-visible { outline: 1px solid var(--gold); outline-offset: 5px; }
 
-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-.brand { font-family: var(--serif); font-size: 17px; letter-spacing: .14em; margin: 0; font-weight: 600; }
-.today { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+/* 머리말 */
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 96px; margin-inline: clamp(1.25rem, 5vw, 6rem); border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: .8rem; width: fit-content; }
+.mark { width: 34px; color: var(--muted-gold); stroke: currentColor; stroke-width: .7; fill: none; }
+.mark .st { fill: var(--gold); stroke: none; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 15px; font-weight: 500; letter-spacing: .08em; }
+.brand small, .edition { margin-top: .15rem; color: var(--gray); font: 400 9px var(--caps); letter-spacing: .22em; text-transform: uppercase; }
+.top nav { display: flex; gap: clamp(1.75rem, 4vw, 4rem); font: 13px var(--ui); }
+.top nav a, .links a { color: #b8b5ae; transition: color .18s; }
+.top nav a:hover, .links a:hover, .top nav a:focus-visible, .links a:focus-visible { color: var(--ivory); }
+.edition { justify-self: end; }
+.hcta { display: none; justify-self: end; font: 13px var(--ui); color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 
-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; padding: 44px 0 28px; align-items: start; }
-.text { min-width: 0; order: 1; }
-.stage { order: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* 히어로 */
+.hero { position: relative; display: grid; grid-template-columns: minmax(40px,.3fr) minmax(320px,1.3fr) minmax(300px,.85fr) minmax(120px,.5fr); gap: clamp(1.5rem,4vw,5rem); align-items: center; max-width: 1540px; min-height: calc(100svh - 96px); margin-inline: auto; padding: clamp(3.5rem,8vh,7rem) clamp(1.25rem,5vw,6rem); overflow: hidden; }
+.hero::before { content: ""; position: absolute; top: 15%; right: -13%; width: min(48vw,720px); aspect-ratio: 1; border: 1px solid rgba(182,154,101,.1); border-radius: 50%; pointer-events: none; }
+.hero::after { content: ""; position: absolute; top: calc(15% + 72px); right: calc(-13% + 72px); width: calc(min(48vw,720px) - 144px); aspect-ratio: 1; border: 1px solid rgba(182,154,101,.06); border-radius: 50%; pointer-events: none; }
+.hindex { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-top: 1.5rem; border-right: 1px solid var(--line); color: var(--gray); font: 400 8px var(--caps); letter-spacing: .2em; writing-mode: vertical-rl; }
+.hindex strong { color: var(--parchment); font: 400 19px var(--display); }
+.hcopy { position: relative; z-index: 1; max-width: 680px; }
+.eyebrow { display: flex; align-items: center; gap: 1rem; color: var(--muted-gold); font: 400 11px var(--ui); letter-spacing: .18em; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--muted-gold); }
+.eyebrow time { color: var(--gray); letter-spacing: .05em; }
+h1 { margin-top: 1.8rem; font: 500 clamp(2.4rem,4.4vw,4.2rem)/1.25 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+h1 em { display: block; color: var(--parchment); font-style: normal; font-weight: 400; }
+.intro { max-width: 31rem; margin-top: 2rem; color: #aba9a4; font: 15px/2 var(--ui); }
+.actions { display: flex; align-items: center; gap: 2rem; margin-top: 2.6rem; }
+.go { display: flex; align-items: center; justify-content: space-between; width: 200px; padding: .95rem 0; border-bottom: 1px solid var(--gold); font: 500 14px var(--ui); transition: width .24s, color .18s; }
+.go:hover, .go:focus-visible { width: 216px; color: var(--gold); }
+.actions p { color: var(--gray); font: 12px/1.7 var(--ui); }
+.figure { position: relative; z-index: 1; width: min(100%,360px); justify-self: center; transform: rotate(1.1deg); }
+.card { position: relative; aspect-ratio: 2/3.24; padding: 9px; border: 1px solid var(--muted-gold); background: #111827; }
+.card::before, .card::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: var(--gold); }
+.card::before { top: 4px; left: 4px; border-top: 1px solid; border-left: 1px solid; }
+.card::after { right: 4px; bottom: 4px; border-right: 1px solid; border-bottom: 1px solid; }
+.card__in { display: grid; grid-template-rows: auto 1fr auto; height: 100%; padding: 1.1rem 1rem; border: 1px solid rgba(182,154,101,.55); }
+.card__no { font: 400 11px var(--caps); letter-spacing: .2em; text-align: center; }
+.card img { width: 100%; height: 100%; min-height: 0; object-fit: cover; mix-blend-mode: screen; filter: saturate(.7) sepia(.08) contrast(1.04); }
+.card__t { display: flex; flex-direction: column; align-items: center; border-top: 1px solid rgba(182,154,101,.35); padding-top: .7rem; font: 400 11px var(--caps); letter-spacing: .12em; color: var(--gray); }
+.card__t strong { margin-top: .2rem; color: var(--ivory); font: 400 clamp(12px,1.2vw,14px) var(--caps); letter-spacing: .22em; }
+.figure figcaption { display: flex; justify-content: space-between; gap: 1.2rem; margin-top: 1rem; color: var(--gray); font: 11px/1.6 var(--ui); }
+.figure figcaption span { flex: none; color: var(--muted-gold); font: 400 10px var(--caps); letter-spacing: .12em; }
+.note { align-self: end; position: relative; z-index: 1; padding-bottom: 1.5rem; }
+.note span { color: var(--muted-gold); font: 400 8px var(--caps); letter-spacing: .18em; }
+.note p { margin-top: .75rem; color: var(--gray); font: 12px/1.9 var(--ui); }
 
-.kicker { color: var(--brass); font-size: 13px; letter-spacing: .12em; margin: 0 0 10px; }
-h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4.4vw, 40px); line-height: 1.35; margin: 0 0 18px; text-wrap: balance; word-break: keep-all; }
-.lead { color: var(--dim); max-width: 34em; margin: 0 0 28px; }
+/* 목록 구역 공통 */
+.sec { display: grid; grid-template-columns: .7fr 1.45fr; gap: clamp(3rem,8vw,10rem); margin-inline: clamp(1.25rem,8vw,10rem); padding-block: clamp(5rem,11vw,10rem); border-top: 1px solid var(--line); }
+.sec h2 { margin-top: 1.1rem; font: 500 clamp(1.9rem,3.2vw,3rem)/1.25 var(--serif); letter-spacing: -.02em; }
+.sec .lead { margin-top: 1.4rem; max-width: 22rem; color: var(--gray); font: 14px/1.9 var(--ui); }
+.rows { border-top: 1px solid var(--line); }
+.rows a { display: grid; align-items: center; border-bottom: 1px solid rgba(232,224,208,.12); transition: padding .22s, background-color .22s; }
+.rows a:hover, .rows a:focus-visible { padding-inline: 1rem; background: rgba(216,203,175,.03); }
+.num { color: var(--muted-gold); font: 400 17px var(--display); }
+.rows strong { display: block; font-size: 16px; font-weight: 500; }
+.rows small { display: block; margin-top: .3rem; color: var(--gray); font: 12.5px/1.6 var(--ui); }
+.how a { grid-template-columns: 48px 1fr 28px; gap: 1rem; padding-block: 1.6rem; }
+.how .arr { color: var(--muted-gold); text-align: right; }
+.gods a { grid-template-columns: 52px 1fr 64px; gap: .8rem; min-height: 74px; padding-block: .6rem; }
+.gods .el { color: var(--gray); font: 12px var(--ui); text-align: right; }
+.more { display: block; width: fit-content; margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; font: 13px var(--ui); transition: border-color .18s, color .18s; }
+.more:hover, .more:focus-visible { border-color: var(--gold); color: var(--gold); }
+.sub { margin-top: 1rem; color: var(--gray); font: 12.5px/1.8 var(--ui); }
 
-.draw { font: inherit; font-family: var(--serif); font-size: 16px; color: var(--night); background: var(--brass); border: 0; padding: 13px 26px; cursor: pointer; letter-spacing: .06em; }
-.draw:hover { background: #c8ab6c; }
-.draw:focus-visible, .idx button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.draw[disabled] { opacity: .45; cursor: default; }
+/* 기록을 남기지 않는다는 구역 */
+.keep { position: relative; display: grid; grid-template-columns: 1fr 1.1fr .55fr; align-items: center; gap: clamp(2rem,7vw,9rem); min-height: 560px; padding: clamp(4.5rem,9vw,8rem) clamp(1.25rem,8vw,10rem); background: var(--navy); overflow: hidden; }
+.constel { width: 100%; color: rgba(182,154,101,.18); stroke: currentColor; stroke-width: .7; fill: none; }
+.constel .s { fill: var(--muted-gold); stroke: none; }
+.constel .m { fill: var(--gold); stroke: none; }
+.keep h2 { margin-top: 1.1rem; font: 500 clamp(1.9rem,3.2vw,3rem)/1.3 var(--serif); letter-spacing: -.02em; }
+.keep p.t { max-width: 30rem; margin-top: 1.8rem; color: #a0a1a6; font: 14.5px/2 var(--ui); }
+.facts { border-top: 1px solid var(--line); }
+.facts div { padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--gray); font: 12px var(--ui); }
+.facts dd { margin-top: .4rem; font: 400 26px var(--display); }
 
-.reading { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 22px; max-width: 36em; }
-.reading[hidden] { display: none; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--dim); font-size: 13px; margin-bottom: 8px; }
-.meta b { color: var(--el); font-weight: 500; }
-.name { font-family: var(--serif); font-size: 26px; font-weight: 600; margin: 0 0 14px; }
-.name small { font-size: 15px; color: var(--dim); font-weight: 400; margin-left: 8px; }
-.body { margin: 0 0 14px; }
-.act { margin: 0; padding-left: 14px; border-left: 2px solid var(--el); }
-.act span { display: block; color: var(--dim); font-size: 12px; letter-spacing: .1em; }
-.topics { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
-.topics li { display: grid; grid-template-columns: 2.4em 1fr; gap: 10px; font-size: 14px; line-height: 1.7; }
-.topics b { color: var(--el); font-weight: 400; letter-spacing: .08em; }
-.topics span { color: var(--fg, inherit); opacity: .9; }
-.myth { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
+/* 바닥글 */
+footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 2rem; margin-inline: clamp(1.25rem,5vw,6rem); padding-block: 4rem; }
+.fbrand { display: flex; align-items: center; gap: 1rem; }
+.fbrand .mark { width: 38px; flex: none; }
+.fbrand p, .legal { color: var(--gray); font: 12px/1.8 var(--ui); }
+.fbrand p { max-width: 270px; }
+.legal { text-align: center; font-size: 11px; }
+.links { display: flex; justify-content: flex-end; gap: 1.6rem; font: 13px var(--ui); }
 
-
-.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.ghost { font: inherit; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line); padding: 12px 18px; cursor: pointer; }
-.ghost:hover { border-color: var(--brass); }
-.ghost[hidden] { display: none; }
-.ghost:focus-visible, .pick:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-.table { min-width: 0; order: 3; grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; }
-.table[hidden] { display: none; }
-.hint { color: var(--dim); font-size: 14px; margin: 0 0 12px; min-height: 1.75em; }
-.fan { display: flex; gap: 8px; overflow-x: auto; padding: 14px 12px 16px; scroll-snap-type: x proximity; }
-.pick { flex: 0 0 64px; height: 104px; padding: 0; border: 1px solid var(--brass); background: var(--night-2); color: var(--brass); cursor: pointer; scroll-snap-align: center; transition: transform .25s, opacity .4s, border-color .25s; }
-.pick svg { display: block; width: 100%; height: 100%; }
-.fan.locked .pick { pointer-events: none; }
-.pick:hover { transform: translateY(-8px); }
-.fan.done .pick { pointer-events: none; opacity: .28; }
-.fan.done .pick.chosen { opacity: 1; transform: translateY(-10px); border-color: var(--el); color: var(--el); }
-.pick:first-child { margin-left: auto; }
-.pick:last-child { margin-right: auto; }
-.fan { scrollbar-width: thin; scrollbar-color: var(--brass) transparent; scroll-padding-inline: 12px; }
-.fan::-webkit-scrollbar { height: 6px; }
-.fan::-webkit-scrollbar-track { background: transparent; }
-.fan::-webkit-scrollbar-thumb { background: rgba(183,154,92,.5); }
-@media (min-width: 761px) { .pick { flex-basis: 70px; height: 114px; } }
-
-/* 카드 */
-.scene { width: 260px; height: 420px; perspective: 1200px; }
-.card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.5s cubic-bezier(.3,.1,.2,1); }
-.card.flipped { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--brass); background: var(--night-2); display: flex; flex-direction: column; align-items: center; padding: 14px; }
-.face::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); pointer-events: none; }
-.front { transform: rotateY(180deg); }
-.back svg { width: 100%; height: 100%; color: var(--brass); }
-.art { flex: 1; width: 100%; display: grid; place-items: center; color: var(--el); transition: transform 0s; }
-.art.rev { transform: rotate(180deg); }
-.art svg { width: 90%; height: auto; }
-.orn { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brass); pointer-events: none; }
-.num { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px 0; font-family: var(--serif); font-size: 13px; letter-spacing: .3em; color: var(--brass); }
-.num::before, .num::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.num span { padding-left: .3em; }
-.cap { width: 100%; text-align: center; padding-bottom: 6px; }
-.cap .m { font-size: 12px; color: var(--dim); letter-spacing: .2em; }
-.cap .n { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-top: 2px; }
-.dirtag { font-size: 12px; color: var(--el); letter-spacing: .16em; min-height: 20px; }
-
-.idx { order: 5; grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; }
-.idx h2 { font-size: 13px; font-weight: 500; color: var(--dim); letter-spacing: .12em; margin: 0 0 10px; }
-.idx ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 0; border-left: 1px solid var(--line); }
-.idx li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.idx button { width: 100%; font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 12px; text-align: left; cursor: pointer; display: block; }
-.idx button:hover { background: var(--night-2); }
-.idx .mo { display: block; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.idx .nm { display: block; font-family: var(--serif); font-size: 15px; }
-.idx .sr { display: block; font-size: 11px; color: var(--dim); }
-.idx button[aria-current="true"] { background: var(--night-2); box-shadow: inset 0 -2px 0 var(--el); }
-
-.finder { order: 4; grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; scroll-margin-top: 16px; }
-.finder h2 { font-size: 13px; font-weight: 500; color: var(--dim); letter-spacing: .12em; margin: 0 0 6px; }
-.finder p { color: var(--dim); font-size: 14px; margin: 0 0 12px; max-width: 36em; }
-.months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); border-left: 1px solid var(--line); }
-.months li { border-right: 1px solid var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.months button { width: 100%; font: inherit; font-family: var(--serif); font-size: 15px; color: var(--ink); background: none; border: 0; padding: 12px 0; cursor: pointer; font-variant-numeric: tabular-nums; }
-.months button:hover { background: var(--night-2); }
-.months button[aria-pressed="true"] { background: var(--night-2); box-shadow: inset 0 -2px 0 var(--el); }
-.months button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
-@media (max-width: 760px) { .months { grid-template-columns: repeat(6, minmax(0,1fr)); } }
-.share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.share .ghost { text-decoration: none; display: inline-block; }
-.kw { color: var(--dim); font-size: 13px; margin: -6px 0 14px; letter-spacing: .02em; }
-.lvbtn { font: inherit; font-size: 13px; color: var(--dim); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 1px; cursor: pointer; }
-.lvbtn:hover { color: var(--ink); border-color: var(--brass); }
-.lvbtn:focus-visible, .gate button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.gate { position: fixed; inset: 0; z-index: 20; background: rgba(8,11,16,.88); display: grid; place-items: center; padding: 20px; }
-.gate[hidden] { display: none; }
-.gate-box { width: min(480px, 100%); background: var(--night-2); border: 1px solid var(--brass); padding: 26px 24px 22px; }
-.gate h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0 0 10px; }
-.gate p { color: var(--dim); font-size: 14px; margin: 0 0 18px; }
-.gate ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.gate li { border-bottom: 1px solid var(--line); }
-.gate li button { width: 100%; font: inherit; color: var(--ink); background: none; border: 0; padding: 12px 4px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
-.gate li button:hover { background: rgba(183,154,92,.08); }
-.gate li small { color: var(--dim); font-size: 12px; }
-.gate li button[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--brass); padding-left: 12px; }
-.idx button:disabled { cursor: default; opacity: .5; }
-.idx button:disabled:hover { background: none; }
-footer { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 16px; color: var(--dim); font-size: 12px; line-height: 1.7; }
-
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 36px minmax(300px,1fr) minmax(280px,.72fr); }
+  .note { display: none; }
+  .keep { grid-template-columns: .8fr 1fr; }
+  .facts { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .facts div { padding-right: 1rem; }
+}
 @media (max-width: 760px) {
-  main { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
-  .stage { order: 1; }
-  .text { order: 2; }
-  .scene { width: 232px; height: 376px; }
-  .idx ol { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .top { grid-template-columns: 1fr auto; min-height: 76px; }
+  .top nav, .edition { display: none; }
+  .hcta { display: block; }
+  .hero { grid-template-columns: 1fr; gap: 3.5rem; padding-top: 3.5rem; min-height: 0; }
+  .hindex { display: none; }
+  h1 { font-size: clamp(2.2rem,9.6vw,3.4rem); }
+  .actions { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .figure { width: min(78vw,340px); margin-left: 8%; }
+  .sec { grid-template-columns: 1fr; gap: 2.2rem; }
+  .sec .lead { max-width: none; }
+  .keep { grid-template-columns: 1fr; min-height: 0; }
+  .constel { max-width: 420px; }
+  .facts { grid-column: auto; grid-template-columns: 1fr 1fr 1fr; }
+  footer { grid-template-columns: 1fr; align-items: start; }
+  .legal { text-align: left; }
+  .links { justify-content: flex-start; flex-wrap: wrap; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-}
+@media (max-width: 420px) { .facts { grid-template-columns: 1fr; } .gods a { grid-template-columns: 44px 1fr 52px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
 </style>
 </head>
 <body>
-<canvas id="stars" aria-hidden="true"></canvas>
-<div class="wrap">
-  <header>
-    <p class="brand">열두 신 타로</p>
-    <span class="today"><button class="lvbtn" id="lvbtn" type="button"></button> · <span id="today"></span></span>
-  </header>
+<div class="stars" aria-hidden="true"></div>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<main>
+<header class="top">
+  <a class="brand" href="/" aria-label="별의 기록원 처음으로">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18.5"/><ellipse cx="24" cy="24" rx="8" ry="18.5"/><path d="M6 24h36M10.5 13.5h27M10.5 34.5h27"/><path class="st" d="m24 3 .8 2.2L27 6l-2.2.8L24 9l-.8-2.2L21 6l2.2-.8L24 3Z"/></svg>
+    <span><strong>별의 기록원</strong><small>열두 신 타로</small></span>
+  </a>
+  <nav aria-label="주요 메뉴"><a href="#features">읽는 방법</a><a href="#archive">열두 신</a><a href="#about">안내</a></nav>
+  <span class="edition">EORZEA · XIV</span>
+  <a class="hcta" href="/app/">오늘의 카드 →</a>
+</header>
 
-  <main>
-    <section class="text">
-      <p class="kicker" id="kicker">오늘의 카드</p>
-      <h1 id="title">에오르제아의 신이 오늘 건네는 한마디</h1>
-      <p class="lead" id="lead">카드를 섞은 뒤 마음이 끌리는 한 장을 고르세요.<br>오늘 처음 고른 카드가 오늘의 카드로 남습니다.</p>
-      <div class="actions"><button class="draw" id="draw" type="button">카드 섞기</button><button class="ghost" id="again" type="button" hidden>다시 뽑기</button><button class="ghost" id="tofind" type="button">내 수호신 찾기</button></div>
-
-      <div class="reading" id="reading" hidden aria-live="polite">
-        <div class="meta" id="meta"></div>
-        <h2 class="name" id="name"></h2>
-        <p class="kw" id="rkw"></p>
-        <p class="body" id="rbody"></p>
-        <p class="act"><span>오늘 해볼 일</span><b id="ract" style="font-weight:400"></b></p>
-        <ul class="topics" id="rtopics"></ul>
-        <div class="share" id="share">
-          <a class="ghost" id="tw" href="#" target="_blank" rel="noopener noreferrer">트위터에 공유</a>
-          <button class="ghost" id="savepng" type="button">이미지로 저장</button>
-        </div>
-        <p class="myth" id="rmyth"></p>
-      </div>
-    </section>
-
-    <section class="stage" aria-label="카드">
-      <div class="scene">
-        <div class="card" id="card">
-          <div class="face back" aria-hidden="true">
-            <svg class="orn" viewBox="0 0 260 420" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
-            <svg id="backart" viewBox="0 0 200 330" fill="none" stroke="currentColor" stroke-width="1"></svg>
-          </div>
-          <div class="face front">
-            <svg class="orn" viewBox="0 0 260 420" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"></svg>
-            <div class="num"><span id="cnum"></span></div>
-            <div class="art" id="art"></div>
-            <div class="cap"><div class="m" id="cm"></div><div class="n" id="cn"></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="dirtag" id="dirtag"></div>
-    </section>
-
-    <section class="table" id="table" hidden aria-label="카드 고르기">
-      <p class="hint" id="hint" aria-live="polite"></p>
-      <div class="fan locked" id="fan"></div>
-    </section>
-
-    <section class="finder" id="finder" aria-label="내 수호신 찾기">
-      <h2>내 수호신 찾기</h2>
-      <p>태어난 달을 양력으로 고르면 수호신이 나옵니다. 생일은 서버로 보내거나 저장하지 않고, 이 화면에서만 씁니다.</p>
-      <ul class="months" id="months"></ul>
-    </section>
-
-    <nav class="idx" aria-label="열두 신 도감">
-      <h2>도감 · 에오르제아력 순서</h2>
-      <ol id="idx"></ol>
-    </nav>
-  </main>
-
-  <footer>
-    파이널판타지14 세계관을 차용한 팬 제작 비상업 콘텐츠이며, 스퀘어에닉스와 무관합니다.
-    운세는 재미와 자기 돌아보기를 위한 것이니 중요한 결정의 근거로 삼지 마세요.
-    입력한 정보는 서버에 저장되지 않습니다.
-    일부 카드에는 이야기 스포일러가 있어 진행도에 따라 가려집니다.
-  </footer>
-</div>
-
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
-  <div class="gate-box">
-    <h2 id="gate-t">이야기를 어디까지 보셨나요?</h2>
-    <p>일부 카드에는 게임 이야기의 스포일러가 담겨 있습니다. 진행한 만큼의 카드만 열리고, 나머지는 이름도 가려집니다. 선택은 이 기기에만 저장됩니다.</p>
-    <ul id="gate-list"></ul>
+<section class="hero" id="main" aria-labelledby="t">
+  <div class="hindex" aria-hidden="true"><span>ASTRAL RECORD</span><strong>01</strong><span>TWELVE TAROT</span></div>
+  <div class="hcopy">
+    <p class="eyebrow"><span>오늘의 천체 관측</span><time id="today"></time></p>
+    <h1 id="t">별이 남긴 기록에서<em>당신의 길을 읽습니다.</em></h1>
+    <p class="intro">에오르제아의 열두 신이 오늘 건네는 한 장의 카드. 태어난 달의 수호신을 찾고, 두 사람의 궁합도 읽어 볼 수 있습니다. 파이널판타지14 팬이 만든 무료 서비스입니다.</p>
+    <div class="actions">
+      <a class="go" href="/app/"><span>오늘의 카드 열기</span><span aria-hidden="true">→</span></a>
+      <p>가입도 저장도 없습니다.<br>생일은 서버로 보내지 않습니다.</p>
+    </div>
   </div>
-</div>
+  <figure class="figure">
+    <div class="card"><div class="card__in">
+      <span class="card__no">THE ARCHIVE</span>
+      <img src="/img/astrolabe.webp" width="800" height="1200" alt="수정을 중심으로 열두 상징의 고리와 두 개의 달이 그려진 도판" decoding="async">
+      <div class="card__t"><span>열두 신 타로</span><strong>별의 기록원</strong></div>
+    </div></div>
+    <figcaption><span>COVER</span><p>표지 도판 · AI로 만든 이미지입니다</p></figcaption>
+  </figure>
+  <div class="note"><span>ARCHIVE NOTE · 07</span><p>별은 답을 명하지 않습니다.<br>다만 이미 존재하는 길을 비춥니다.</p></div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="f-t">
+  <div><p class="eyebrow"><span>Three Ways to Read</span></p><h2 id="f-t">세 가지로 읽습니다.</h2><p class="lead">모두 이 기기 안에서 계산되며, 어느 것도 서버에 남기지 않습니다.</p></div>
+  <div>
+    <ul class="rows how">
+      <li><a href="/app/"><span class="num">01</span><span><strong>오늘의 카드</strong><small>하루에 한 장. 오늘 건네는 한마디와 작은 행동 하나를 받습니다.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="/app/?go=finder"><span class="num">02</span><span><strong>내 수호신 찾기</strong><small>태어난 달(양력)로 열두 신 중 나를 지켜보는 신을 찾습니다.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a href="/app/?go=compat"><span class="num">03</span><span><strong>궁합</strong><small>두 사람의 수호신이 맺는 원소의 관계와, 함께 나눠 볼 이야기를 읽습니다.</small></span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="sub">점수는 매기지 않습니다. 풀이는 재미와 자기 돌아보기를 위한 것입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="archive" aria-labelledby="a-t">
+  <div><p class="eyebrow"><span>Twelve Guardians</span></p><h2 id="a-t">열두 신의 기록</h2><p class="lead">달마다 한 분의 신이 지켜봅니다. 인물 카드 10장은 이야기를 어디까지 보셨는지에 맞춰 열립니다.</p></div>
+  <div>
+    <ul class="rows gods"><li><a href="/app/?c=halone"><span class="num">VII</span><span><strong>할로네</strong><small>빙하와 전쟁의 여신</small></span><span class="el">얼음</span></a></li><li><a href="/app/?c=menphina"><span class="num">XVIII</span><span><strong>메느피나</strong><small>달과 자애의 여신</small></span><span class="el">얼음</span></a></li><li><a href="/app/?c=thaliak"><span class="num">II</span><span><strong>살리아크</strong><small>하천과 지식의 신</small></span><span class="el">물</span></a></li><li><a href="/app/?c=nymeia"><span class="num">X</span><span><strong>니메이아</strong><small>행성과 운명의 여신</small></span><span class="el">물</span></a></li><li><a href="/app/?c=llymlaen"><span class="num">XVII</span><span><strong>리믈렌</strong><small>항해와 바다의 여신</small></span><span class="el">바람</span></a></li><li><a href="/app/?c=oschon"><span class="num">0</span><span><strong>오쉬온</strong><small>산악과 방랑의 신</small></span><span class="el">바람</span></a></li><li><a href="/app/?c=byregot"><span class="num">I</span><span><strong>비레고</strong><small>건축과 공예의 신</small></span><span class="el">번개</span></a></li><li><a href="/app/?c=rhalgr"><span class="num">XVI</span><span><strong>랄거</strong><small>혜성과 파괴의 신</small></span><span class="el">번개</span></a></li><li><a href="/app/?c=azeyma"><span class="num">XIX</span><span><strong>아제마</strong><small>태양과 심판의 여신</small></span><span class="el">불</span></a></li><li><a href="/app/?c=naldthal"><span class="num">XIII</span><span><strong>날달</strong><small>지저와 상업의 신</small></span><span class="el">불</span></a></li><li><a href="/app/?c=nophica"><span class="num">III</span><span><strong>노피카</strong><small>대지와 풍요의 여신</small></span><span class="el">땅</span></a></li><li><a href="/app/?c=althyk"><span class="num">XXI</span><span><strong>알디크</strong><small>시공과 중력의 신</small></span><span class="el">땅</span></a></li></ul>
+    <a class="more" href="/app/">전체 22장 보기 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="keep" aria-labelledby="k-t">
+  <svg class="constel" aria-hidden="true" viewBox="0 0 520 250" preserveAspectRatio="xMidYMid meet"><circle cx="260" cy="126" r="88"/><circle cx="260" cy="126" r="54"/><ellipse cx="260" cy="126" rx="180" ry="52" transform="rotate(-12 260 126)"/><path d="m82 161 77-50 69 26 77-79 72 64 67-31"/><path d="M260 38v176M172 126h176"/><circle class="s" cx="82" cy="161" r="2"/><circle class="s" cx="159" cy="111" r="2"/><circle class="s" cx="228" cy="137" r="2"/><circle class="m" cx="305" cy="58" r="3.5"/><circle class="s" cx="377" cy="122" r="2"/><circle class="s" cx="444" cy="91" r="2"/></svg>
+  <div>
+    <p class="eyebrow"><span>Nothing Kept</span></p>
+    <h2 id="k-t">기록원은<br>기록을 남기지 않습니다.</h2>
+    <p class="t">생일도, 뽑은 결과도 서버에 보관하지 않습니다. 이야기 진행도와 오늘의 카드는 이 기기의 브라우저에만 남고, 지우면 처음으로 돌아갑니다.</p>
+    <a class="more" href="/privacy/">개인정보 처리방침 <span aria-hidden="true">→</span></a>
+  </div>
+  <dl class="facts">
+    <div><dt>서버에 남는 개인정보</dt><dd>0</dd></div>
+    <div><dt>수호신</dt><dd>12</dd></div>
+    <div><dt>궁합 조합</dt><dd>78</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="about">
+  <div class="fbrand">
+    <svg class="mark" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18.5"/><ellipse cx="24" cy="24" rx="8" ry="18.5"/><path d="M6 24h36M10.5 13.5h27M10.5 34.5h27"/><path class="st" d="m24 3 .8 2.2L27 6l-2.2.8L24 9l-.8-2.2L21 6l2.2-.8L24 3Z"/></svg>
+    <p>파이널판타지14 팬이 만든 무료 비상업 서비스이며, 스퀘어 에닉스와 관계가 없습니다.</p>
+  </div>
+  <p class="legal">FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.<br>FINAL FANTASY XIV © SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+  <nav class="links" aria-label="안내"><a href="/contact/">문의</a><a href="/privacy/">개인정보 처리방침</a><a href="/notice/">팬 제작 고지</a></nav>
+</footer>
 <script>
-const EL = {
-  ice:       { label: "얼음", color: "#a9cbd6" },
-  water:     { label: "물",   color: "#7fa6c4" },
-  wind:      { label: "바람", color: "#9fc2a4" },
-  lightning: { label: "번개", color: "#d9c46a" },
-  fire:      { label: "불",   color: "#cf7a55" },
-  earth:     { label: "땅",   color: "#a98f6a" },
-  star:      { label: "",     color: "#c9b27a" },
-  twelve:    { label: "",     color: "#d9d0aa" }
-};
-
-const CARDS = [{"id": "halone", "name": "할로네", "role": "빙하와 전쟁의 여신", "el": "ice", "month": 1, "series": "성월", "major": "전차", "num": "VII", "moon": "성1월 (얼음 성월)", "up": [{"t": "얼음 아래 흐르는 빙하는 느려 보여도 산을 깎습니다. 할로네는 전쟁의 방식을 세상에 가져온 여신이고, 그만큼 결단이 필요한 순간을 잘 아는 신입니다. 지금은 망설임을 접고 방향을 정해도 좋은 때입니다.", "a": "오늘 미뤄 둔 결정 하나에 답을 정해 적어 보세요."}, {"t": "이슈가르드 사람들은 할로네를 수호 여신으로 섬깁니다. 이 카드는 지켜야 할 것이 분명한 사람에게 물러서지 말라고 말합니다. 다만 지키는 힘과 휘두르는 힘은 다르다는 것을 기억하세요.", "a": "오늘 내가 지키고 싶은 것 하나를 먼저 떠올려 보세요."}, {"t": "할로네의 이야기에서 전쟁은 한번 시작되면 되돌릴 수 없는 일이었습니다. 그래서 이 카드는 힘을 쓰기 전에 무엇을 위해 쓰는지 묻습니다. 목적이 분명하면 당신의 의지는 지금보다 더 단단해집니다.", "a": "해야 하는 이유를 한 문장으로 적고 시작하세요."}], "rev": [{"t": "힘은 충분한데 어디로 향하는지가 흐려졌습니다. 할로네가 만든 전쟁은 노피카의 피조물을 잃게 했고, 그 뒤에 죽은 자를 돌보는 신이 따로 필요해졌습니다. 방향 없이 쓴 힘은 결국 누군가의 몫으로 남습니다.", "a": "달리기 전에 이 일의 목표를 먼저 정해 보세요."}, {"t": "날카로운 말이 필요 이상으로 앞서고 있지는 않나요? 얼음은 단단하지만 세게 부딪히면 깨집니다. 이기는 것보다 지켜야 할 관계가 있다면 속도를 늦추세요.", "a": "보내려던 말 하나를 한 번 더 읽고 다듬어 보세요."}, {"t": "멈추지 못하고 계속 밀어붙이는 상태일 수 있습니다. 전차는 고삐가 있을 때 전차입니다. 쉬는 것도 싸움의 일부입니다.", "a": "오늘은 한 시간 일정을 비워 두세요."}], "topics": {"love": {"upright": "마음을 숨기지 말고 먼저 분명하게 말해 보세요. 모호함보다 솔직한 한마디가 관계를 앞으로 움직입니다.", "reversed": "이기려는 대화가 되고 있지는 않나요? 상대는 맞서야 할 적이 아닙니다."}, "work": {"upright": "추진력이 인정받는 시기입니다. 시작한 일을 끝까지 밀어붙이세요.", "reversed": "속도만 내다 놓친 부분이 있을 수 있습니다. 제출하기 전에 한 번 더 확인하세요."}, "self": {"upright": "스스로 정한 약속을 지킬 힘이 있습니다.", "reversed": "자신에게 지나치게 날이 서 있지 않은지 살펴보세요."}}, "myth": "빙하와 전쟁의 여신. 전쟁의 방식을 처음 고안했고, 이슈가르드의 수호 여신으로 정교회 신앙의 중심에 있습니다.", "lv": 0, "kind": "god", "kw": {"up": ["의지", "추진", "결단", "수호"], "rev": ["과열", "방향 상실", "날 선 말", "멈추지 못함"]}}, {"id": "menphina", "name": "메느피나", "role": "달과 자애의 여신", "el": "ice", "month": 2, "series": "영월", "major": "달", "num": "XVIII", "moon": "영1월 (얼음 영월)", "up": [{"t": "메느피나는 달과 자애의 여신입니다. 달은 해가 지고 나서야 모습을 드러내고, 어두운 밤에도 길을 비춥니다. 이 카드는 조용한 시간에 떠오르는 마음의 소리에 귀 기울이라고 말합니다. 지금은 설명하기 어려운 직감이 쓸모 있는 때입니다.", "a": "오늘 자기 전 5분 동안 떠오르는 생각을 그대로 적어 보세요."}, {"t": "태양의 여신 아제마와 달의 여신 메느피나는 알디크와 니메이아에게서 태어난 자매입니다. 낮을 맡은 언니 곁에서 밤을 맡은 동생은 다른 방식으로 세상을 지켜 왔습니다. 눈에 띄지 않아도 맡은 자리를 지키는 일에 가치가 있다는 뜻입니다.", "a": "눈에 띄지 않게 해 온 일 하나를 스스로 인정해 주세요."}, {"t": "자애는 큰 일보다 작은 돌봄에서 드러납니다. 이 카드가 나온 날에는 가까운 사람의 기분과 컨디션이 평소보다 잘 보일 수 있습니다. 그 느낌을 믿고 먼저 한마디 건네 보세요.", "a": "피곤해 보이던 사람에게 안부를 물어 보세요."}], "rev": [{"t": "달빛은 구름에 가리면 길이 흐려 보입니다. 불안이 커져서 있지도 않은 일을 걱정하고 있지는 않나요? 밤에 든 생각은 아침에 보면 작아져 있기도 합니다.", "a": "걱정 하나를 적고, 오늘 할 수 있는 일이 있는지만 확인하세요."}, {"t": "마음을 숨기고 괜찮은 척하는 동안 감정은 속에서 차오릅니다. 자애로운 여신도 받아 주려면 먼저 보여야 합니다. 털어놓을 상대가 한 명이면 충분합니다.", "a": "솔직한 마음 한 가지를 믿는 사람에게 말해 보세요."}, {"t": "감정이 크게 일렁일 때는 판단을 미루는 편이 안전합니다. 달은 하루 만에도 모양이 달라 보입니다. 지금의 기분이 내일도 같을지 생각해 보세요.", "a": "중요한 결정은 하루 지나서 다시 확인하세요."}], "topics": {"love": {"upright": "말하지 않아도 전해지는 마음이 있습니다. 상대의 기분을 살피면 관계가 부드러워집니다.", "reversed": "혼자 상상하며 오해를 키우고 있지는 않나요? 직접 물어보세요."}, "work": {"upright": "동료의 분위기를 읽는 감각이 도움이 됩니다. 조용히 지원하는 역할이 인정받습니다.", "reversed": "불확실한 일에 걱정이 앞섭니다. 확인할 수 있는 사실부터 정리하세요."}, "self": {"upright": "혼자 있는 밤이 마음을 정리해 줍니다.", "reversed": "감정이 흔들릴 때는 큰 결정을 미루세요."}}, "myth": "달과 자애의 여신. 알디크와 니메이아 사이에서 태어난 아제마의 자매이며, 오쉬온의 연인으로 전해집니다.", "lv": 0, "kind": "god", "kw": {"up": ["직관", "자애", "감수성", "고요"], "rev": ["불안", "흐릿한 판단", "감정의 파도", "숨긴 마음"]}}, {"id": "thaliak", "name": "살리아크", "role": "하천과 지식의 신", "el": "water", "month": 3, "series": "성월", "major": "여사제", "num": "II", "moon": "성2월 (물 성월)", "up": [{"t": "살리아크는 니메이아의 눈물이 고인 물을 강으로 만들어 세상 구석구석으로 보낸 신입니다. 물은 보이지 않는 곳까지 스며듭니다. 이 카드는 겉으로 드러나지 않은 정보와 흐름을 읽을 수 있는 날이라고 말합니다. 서두르지 말고 먼저 듣고 보세요.", "a": "오늘은 결론을 내리기 전에 질문 세 가지를 먼저 적어 보세요."}, {"t": "지식은 쌓아 두기만 하면 고이고, 흘려보내면 닿습니다. 여사제는 많이 아는 사람이 아니라 알아야 할 때를 아는 사람입니다. 지금 가진 지식이 도움이 될 자리가 곧 열립니다.", "a": "아는 것 하나를 필요한 사람에게 짧게 알려 주세요."}, {"t": "살리아크는 하천과 지식의 신이고, 강물은 소리 없이도 방향을 정합니다. 말을 줄이고 관찰하는 쪽이 이득인 날입니다. 이미 답을 알고 있는데 확신이 없었던 것일 수 있습니다.", "a": "오늘 한 번은 말하기 전에 3초 멈춰 보세요."}], "rev": [{"t": "물이 고이면 썩듯, 혼자만 쥐고 있는 정보와 생각이 무거워지고 있습니다. 살리아크가 강을 만든 것은 물을 멀리 보내기 위해서였습니다. 생각을 밖으로 내보내야 흐름이 살아납니다.", "a": "혼자 안고 있던 고민을 믿을 만한 사람에게 한 줄로 털어놓으세요."}, {"t": "아는 것이 많아질수록 시작이 늦어지고 있지 않나요? 완벽한 준비는 끝나지 않습니다. 지금 가진 정보로 충분히 첫 걸음을 뗄 수 있습니다.", "a": "지금 가진 정보로 첫 단계를 시도해 보세요."}, {"t": "소통이 막혀 오해가 쌓이고 있을 수 있습니다. 말하지 않은 것은 상대에게 전해지지 않습니다. 직관을 믿되 확인은 직접 하세요.", "a": "궁금한 점 하나를 상대에게 직접 물어보세요."}], "topics": {"love": {"upright": "깊은 대화가 마음을 가깝게 합니다. 상대의 이야기를 끝까지 들어 보세요.", "reversed": "머릿속으로만 판단하고 있지는 않나요? 직접 물어보는 것이 빠릅니다."}, "work": {"upright": "자료와 맥락을 읽는 힘이 빛납니다. 정리한 내용이 성과로 이어집니다.", "reversed": "준비만 길어지고 있습니다. 작은 결과물을 먼저 내 보세요."}, "self": {"upright": "조용한 시간에 답이 보입니다.", "reversed": "생각이 고여 있다면 몸을 움직여 환기해 보세요."}}, "myth": "하천과 지식의 신. 소용돌이에서 나온 신 중 하나로, 아제마와의 사이에서 리믈렌과 노피카를 낳았습니다. 샬레이안의 수호신으로 알려져 있습니다.", "lv": 0, "kind": "god", "kw": {"up": ["숨은 지식", "직관", "침묵", "통찰"], "rev": ["비밀", "고인 생각", "소통 단절", "과한 분석"]}}, {"id": "nymeia", "name": "니메이아", "role": "행성과 운명의 여신", "el": "water", "month": 4, "series": "영월", "major": "운명의 수레바퀴", "num": "X", "moon": "영2월 (물 영월)", "up": [{"t": "니메이아는 행성과 운명을 다스리는 여신이고, 운명은 한 올씩 이어집니다. 지금 보이는 작은 일들이 서로 연결되어 큰 흐름이 되는 때입니다. 하나씩 이어 가면 곧 모양이 보입니다.", "a": "오늘 끝낸 일 하나를 기록해 두세요."}, {"t": "니메이아는 넘치는 창조를 바로잡기 위해 랄거를 만들었습니다. 변화는 질서를 해치는 것이 아니라 질서를 지키는 방법일 수도 있다는 이야기입니다. 지금 찾아오는 변화를 경계만 하지 마세요.", "a": "바뀔 예정인 일 하나의 좋은 점을 하나 찾아보세요."}, {"t": "기회가 조용히 지나갈 수 있는 시기입니다. 눈에 띄지 않는 실이 중요한 매듭이 됩니다.", "a": "오늘 받은 제안이나 연락 하나에 답해 보세요."}], "rev": [{"t": "같은 자리를 맴도는 느낌은 실이 엉켰다는 신호입니다. 엉킨 실은 힘으로 당기면 더 단단히 엉킵니다. 천천히 풀 끝을 찾아야 합니다.", "a": "반복되는 일 하나의 순서를 바꿔 보세요."}, {"t": "운명에 맡긴다는 이유로 결정을 미루고 있지는 않나요? 실을 잣는 것은 결국 손입니다.", "a": "오늘 직접 정할 수 있는 일 하나를 정하세요."}, {"t": "마음에 쌓인 감정은 흘려보내지 않으면 호수처럼 고입니다. 니메이아의 눈물이 큰 호수가 되었듯, 쌓인 것은 한 번 흘려야 합니다.", "a": "오늘은 마음에 있는 것을 글로 적어 두세요."}], "topics": {"love": {"upright": "인연의 흐름이 바뀌는 시기입니다. 열린 마음으로 기다려 보세요.", "reversed": "같은 다툼이 반복되고 있다면 방식을 바꿔야 합니다."}, "work": {"upright": "지금 하는 일들이 곧 하나로 이어집니다.", "reversed": "제자리걸음이라면 일하는 방식을 하나만 바꿔 보세요."}, "self": {"upright": "변화를 받아들일 준비가 되어 있습니다.", "reversed": "습관이 같은 결과를 반복하게 하고 있지는 않나요?"}}, "myth": "행성과 운명의 여신. 갓난아기의 모습으로 나타났고 그 눈물이 거대한 호수가 되었다고 전해집니다. 알디크와 함께 아제마와 메느피나를 낳았고, 지나친 창조를 부수기 위해 랄거를 만들었습니다.", "lv": 0, "kind": "god", "kw": {"up": ["전환점", "연결", "흐름", "변화 수용"], "rev": ["반복", "엉킨 실", "결정 회피", "고인 감정"]}}, {"id": "llymlaen", "name": "리믈렌", "role": "항해와 바다의 여신", "el": "wind", "month": 5, "series": "성월", "major": "별", "num": "XVII", "moon": "성3월 (바람 성월)", "up": [{"t": "리믈렌은 선원과 해적 모두가 안전한 항로를 비는 신입니다. 신앙이 깊지 않아도 길을 간절히 구하는 사람에게는 같은 별이 보입니다. 지금 방향을 찾는 중이라면 이미 맞는 길 위에 있을 수 있습니다.", "a": "오늘 마음이 끌리는 쪽으로 작은 한 걸음을 내디뎌 보세요."}, {"t": "살리아크의 지식과 아제마의 빛 사이에서 태어난 리믈렌은 길을 읽는 눈을 가졌습니다. 이 카드는 배운 것과 느낌을 함께 쓰라고 말합니다.", "a": "계획 하나를 근거와 직감 두 가지로 점검해 보세요."}, {"t": "바람은 방향을 바꾸기도 하지만 항해자는 그 바람을 쓸 줄 압니다. 변하는 상황을 탓하기보다 돛을 조정할 때입니다.", "a": "계획 하나를 상황에 맞게 조금 수정해 보세요."}], "rev": [{"t": "지도가 흐리고 어디로 가는지 알 수 없다는 생각이 듭니다. 이럴 때 항해자는 먼 별 대신 가까운 등대부터 찾습니다. 큰 방향이 아니라 오늘의 한 걸음만 정해도 충분합니다.", "a": "오늘 할 수 있는 가장 작은 일 하나만 하세요."}, {"t": "바람이 불지 않는다고 배를 탓하고 있지는 않나요? 기다림이 길어졌다면 항구에 머무는 이유를 점검하세요.", "a": "미루던 일 중 지금 시작할 수 있는 것을 고르세요."}, {"t": "너무 많은 길을 동시에 보고 있어 방향이 흩어집니다. 별은 하나만 골라야 길잡이가 됩니다.", "a": "선택지를 세 개 이하로 줄여 보세요."}], "topics": {"love": {"upright": "관계에 방향이 보이기 시작합니다. 서두르지 않아도 좋습니다.", "reversed": "서로 다른 곳을 보고 있지는 않은지 이야기해 보세요."}, "work": {"upright": "진로나 계획에 좋은 방향이 잡히는 시기입니다.", "reversed": "선택지가 많아 결정을 못 하고 있습니다. 기준 하나를 세우세요."}, "self": {"upright": "희망을 놓지 않으면 길이 보입니다.", "reversed": "불안할 때는 가까운 것부터 정리해 보세요."}}, "myth": "항해와 바다의 여신. 살리아크와 아제마의 딸이며 노피카의 자매입니다. 선원과 해적이 안전한 항해를 빌지만 특정 도시의 공식 수호신은 아닙니다.", "lv": 0, "kind": "god", "kw": {"up": ["안내", "희망", "방향", "적응"], "rev": ["길 잃음", "흩어진 선택", "기다림의 지연", "믿음 약화"]}}, {"id": "oschon", "name": "오쉬온", "role": "산악과 방랑의 신", "el": "wind", "month": 6, "series": "영월", "major": "바보", "num": "0", "moon": "영3월 (바람 영월)", "up": [{"t": "오쉬온은 소용돌이 바깥에서 온 신입니다. 처음부터 낯선 곳에서 시작한 존재가 가진 시선이 이 카드에 담겨 있습니다. 새로운 곳, 새로운 일에서 출발할 때 낯섦은 약점이 아니라 눈이 됩니다.", "a": "해 보지 않은 일을 하나 정해 시도해 보세요."}, {"t": "산을 다스리는 신이면서 한곳에 머물지 않는 신입니다. 자유와 책임은 함께 가야 합니다. 떠날 용기가 있다면 돌아올 곳도 정리해 두세요.", "a": "오늘 정리할 일 하나를 끝내고 새 일을 시작하세요."}, {"t": "오쉬온이 날달을 빚은 것은 누군가의 분노를 달래기 위해서였습니다. 가볍게 떠도는 듯 보여도 필요한 순간에는 손을 쓰는 신입니다. 지금 당신도 가벼움 속에 책임 하나를 얹을 수 있습니다.", "a": "도움이 필요한 사람에게 먼저 말을 건네 보세요."}], "rev": [{"t": "설렘만 앞서고 준비가 비어 있을 수 있습니다. 방랑자에게도 가방을 싸는 시간은 필요합니다. 떠나기 전에 꼭 챙길 것 하나를 정하세요.", "a": "출발 전에 필요한 것 한 가지만 확인하세요."}, {"t": "붙잡히는 것이 두려워 가까운 관계를 피하고 있지는 않나요? 메느피나가 오쉬온을 기다렸다는 이야기처럼, 곁에서 기다리는 사람이 있을 수 있습니다.", "a": "가까운 사람에게 안부 한마디를 보내 보세요."}, {"t": "자유라는 이유로 결정을 미루고 있습니다. 길은 걷는 사람이 정해야 길이 됩니다.", "a": "일정 하나를 확정해 보세요."}], "topics": {"love": {"upright": "새로운 만남이나 새로운 관계의 시작이 열려 있습니다.", "reversed": "거리를 두는 이유가 두려움은 아닌지 돌아보세요."}, "work": {"upright": "새로운 분야나 방식을 시도하기 좋은 때입니다.", "reversed": "준비 없이 옮기면 힘들어집니다. 정보부터 모으세요."}, "self": {"upright": "가벼운 마음으로 시작하면 길이 열립니다.", "reversed": "도망과 자유를 구분해 보세요."}}, "myth": "산악과 방랑의 신. 소용돌이 바깥에서 온 신이며, 날달을 마그마로 빚었다고 전해집니다. 광부 길드의 수호신으로 알려져 있습니다.", "lv": 0, "kind": "god", "kw": {"up": ["새 출발", "자유", "낯선 시선", "모험"], "rev": ["준비 부족", "회피", "결정 미룸", "정착 두려움"]}}, {"id": "byregot", "name": "비레고", "role": "건축과 공예의 신", "el": "lightning", "month": 7, "series": "성월", "major": "마법사", "num": "I", "moon": "성4월 (번개 성월)", "up": [{"t": "장인들은 일을 시작하기 전에 비레고에게 손을 이끌어 달라고 빕니다. 이 카드가 나온 날은 머릿속 계획이 손으로 옮겨지는 날입니다. 완성된 모습을 상상하기보다 첫 조각 하나를 놓아 보세요.", "a": "오늘 미뤄 둔 작업을 15분만 시작하세요."}, {"t": "비레고는 신들의 마지막 두 자리 중 하나를 채운 신입니다. 늦게 도착했다고 가치가 작은 것은 아닙니다. 마지막에 합류한 일이 전체를 완성하기도 합니다.", "a": "늦게 시작한 일 하나를 오늘 끝까지 이어가 보세요."}, {"t": "좋은 구조는 기초에서 정해집니다. 지금 고민하는 일도 화려한 마무리보다 뼈대를 먼저 세우면 흔들리지 않습니다.", "a": "하던 일의 순서를 큰 단계 세 개로 나눠 적어 보세요."}], "rev": [{"t": "재능은 있는데 쓰이지 못하고 있습니다. 도구를 여러 개 손에 쥐면 손은 오히려 느려집니다. 하나에 집중하세요.", "a": "오늘은 한 가지 도구, 한 가지 일만 하세요."}, {"t": "완벽한 설계를 기다리다 첫 못을 박지 못하고 있습니다. 장인은 만들면서 고칩니다.", "a": "완성도를 낮추고 일단 초안을 만들어 보세요."}, {"t": "혼자 짊어진 일이 쌓이고 있습니다. 대장간에도 함께 일하는 손이 필요합니다.", "a": "맡길 수 있는 일 하나를 정해 부탁하세요."}], "topics": {"love": {"upright": "말보다 행동으로 마음을 보여 주세요. 작은 정성이 쌓입니다.", "reversed": "관계를 고치려면 서두르지 말고 기초부터 다시 다지세요."}, "work": {"upright": "실행력이 빛나는 시기입니다. 결과물을 만들어 보세요.", "reversed": "일을 벌여 놓고 마무리가 늦어지고 있습니다."}, "self": {"upright": "가진 것으로 충분히 만들 수 있습니다.", "reversed": "스스로를 과소평가하고 있지는 않나요?"}}, "myth": "건축과 공예의 신. 소용돌이에서 할로네와 함께 나타나 열두 신의 마지막 두 자리를 채웠습니다. 장인들이 손을 이끌어 달라고 기도하지만 특정 도시의 공식 수호신은 아닙니다.", "lv": 0, "kind": "god", "kw": {"up": ["실행", "창조", "장인정신", "기초"], "rev": ["재능 낭비", "분산", "시작 지연", "혼자 짊어짐"]}}, {"id": "rhalgr", "name": "랄거", "role": "혜성과 파괴의 신", "el": "lightning", "month": 8, "series": "영월", "major": "탑", "num": "XVI", "moon": "영4월 (번개 영월)", "up": [{"t": "랄거는 혜성처럼 갑자기 찾아오는 변화를 상징하며, 넘치는 창조를 정리하기 위해 만들어진 신입니다. 파괴는 끝이 아니라 균형을 되찾는 과정이라는 뜻입니다. 지금 무너지는 것이 있다면 새로 설 자리가 열린다는 신호일 수 있습니다.", "a": "무너진 자리에 무엇을 놓고 싶은지 하나만 떠올려 보세요."}, {"t": "니메이아가 랄거를 만든 이유는 세상을 미워해서가 아니라 조화를 위해서였습니다. 갑작스러운 변화가 와도 그 안에 질서의 의도가 있을 수 있습니다.", "a": "예상 밖의 변화 하나를 판단 없이 받아 적어 보세요."}, {"t": "붙잡고 있던 기준이 흔들릴 수 있는 날입니다. 흔들림은 약해졌다는 뜻이 아니라 더 맞는 형태로 바뀔 준비라는 뜻입니다.", "a": "더는 맞지 않는 규칙 하나를 내려놓아 보세요."}], "rev": [{"t": "무너질 것을 알면서도 붙들고 있는 구조가 있습니다. 한 번에 무너지기 전에 스스로 천천히 허무는 것도 방법입니다.", "a": "더는 필요 없는 습관 하나를 줄여 보세요."}, {"t": "변화가 두려워 모른 척하고 있는 일이 있을 수 있습니다. 미루는 동안 균열은 커집니다.", "a": "피하던 문제 하나를 오늘 직면해 보세요."}, {"t": "파괴의 힘이 안으로 향하고 있습니다. 자신을 부수는 방식으로 변화를 만들지 마세요.", "a": "오늘은 자신에게 하는 말을 한 번 점검하세요."}], "topics": {"love": {"upright": "관계의 오래된 틀이 바뀌는 시기입니다. 새 관계의 가능성을 열어 두세요.", "reversed": "불편함을 덮어 두고 있지는 않나요? 솔직한 대화가 필요합니다."}, "work": {"upright": "구조나 방식이 바뀌는 흐름입니다. 새로 짤 기회로 보세요.", "reversed": "무너질 일을 미루고 있습니다. 먼저 정리할 부분을 고르세요."}, "self": {"upright": "내려놓을 때 오히려 가벼워집니다.", "reversed": "자신을 몰아붙이는 방식에서 벗어나세요."}}, "myth": "혜성과 파괴의 신. 니메이아가 지나친 창조를 부수고 조화를 되찾기 위해 만들었습니다.", "lv": 0, "kind": "god", "kw": {"up": ["급변", "해체", "재정립", "균형 회복"], "rev": ["변화 회피", "서서히 무너짐", "자기 소모", "직면 미룸"]}}, {"id": "azeyma", "name": "아제마", "role": "태양과 심판의 여신", "el": "fire", "month": 9, "series": "성월", "major": "태양", "num": "XIX", "moon": "성5월 (불 성월)", "up": [{"t": "아제마는 태양을 상징하는 신이고, 태양을 따르는 부족의 믿음 속에서 살아 있습니다. 이 카드는 숨기지 않고 드러내도 좋은 때라고 말합니다. 당신의 노력이 보이는 자리에 놓이는 시기입니다.", "a": "오늘은 내가 한 일을 먼저 말해 보세요."}, {"t": "아제마는 두 딸 리믈렌과 노피카의 어머니입니다. 길을 밝히는 힘과 생명을 키우는 힘이 모두 그녀에게서 이어졌습니다. 당신이 가진 따뜻함은 누군가의 방향이 될 수 있습니다.", "a": "주변 사람 한 명에게 따뜻한 말을 전하세요."}, {"t": "아제마는 태양과 함께 심판을 맡은 여신입니다. 햇빛 아래에서는 사실이 드러납니다. 흐릿했던 상황이 선명해지고, 공정하게 판단할 근거가 모이는 때입니다.", "a": "오늘 결정을 내리기 전에 사실만 먼저 적어 보세요."}], "rev": [{"t": "구름에 가린 해처럼 빛나는 힘은 있는데 드러나지 못하고 있습니다. 심판을 맡은 신이다 보니 스스로에게 지나치게 엄격한 판관이 되어 빛을 가렸을 수 있습니다.", "a": "오늘은 자신에게 내린 판결 하나를 다시 읽어 보세요."}, {"t": "밝게 보이려 애쓰다 지친 마음이 있을 수 있습니다. 해도 저물어야 다시 뜹니다.", "a": "오늘은 일찍 쉬어 보세요."}, {"t": "주목받고 싶은 마음이 앞서 정작 중요한 것을 놓치고 있을 수 있습니다. 빛은 비추는 것이 목적입니다.", "a": "오늘은 누군가를 먼저 주인공으로 세워 보세요."}], "topics": {"love": {"upright": "따뜻하고 밝은 기운이 관계에 퍼집니다. 마음을 드러내도 좋습니다.", "reversed": "보살피는 쪽에만 서 있지 않은지 돌아보세요."}, "work": {"upright": "성과가 인정받는 시기입니다. 자신 있게 보여 주세요.", "reversed": "혼자 다 하려 하다 지칠 수 있습니다. 나눠 맡기세요."}, "self": {"upright": "스스로를 믿어도 좋은 날입니다.", "reversed": "잘 보이려는 마음을 잠시 내려놓으세요."}}, "myth": "태양과 심판의 여신. 알디크와 니메이아 사이에서 태어났고, 살리아크와의 사이에서 리믈렌과 노피카를 낳았습니다. 태양의 추종자 부족의 미코테 다수가 섬깁니다.", "lv": 0, "kind": "god", "kw": {"up": ["드러남", "공정", "확신", "따뜻함"], "rev": ["가려진 빛", "엄격한 자기 판단", "혼자 짊어짐", "소진"]}}, {"id": "naldthal", "name": "날달", "role": "지저와 상업의 신", "el": "fire", "month": 10, "series": "영월", "major": "죽음", "num": "XIII", "moon": "영5월 (불 영월)", "up": [{"t": "날달은 죽은 자의 영혼을 돌보라는 임무를 안고 만들어진 신입니다. 끝은 지우는 것이 아니라 돌보아 보내는 일입니다. 정리해야 할 일이 있다면 제대로 마무리하는 것이 다음 장을 여는 방법입니다.", "a": "끝내지 못한 일 하나를 오늘 마무리하세요."}, {"t": "울다하에서 날달은 상업의 신으로 모셔집니다. 주고받음에는 균형이 필요합니다. 받기만 하거나 주기만 하는 관계가 있다면 점검할 때입니다.", "a": "주고받음이 한쪽으로 기운 관계 하나를 떠올려 보세요."}, {"t": "날달은 노피카의 분노를 달래려고 만들어졌습니다. 상처받은 마음을 달래는 일에는 시간이 필요하지만, 곁에서 들어 주는 사람이 있으면 분노도 끝이 납니다.", "a": "오늘 누군가의 이야기를 끝까지 들어 주세요."}], "rev": [{"t": "놓아야 할 것을 붙들고 있는 상태입니다. 익숙해서 편하지만 그만큼 앞으로 가지 못합니다. 날달이 돌보는 영혼도 결국 보내져야 합니다.", "a": "놓기 어려운 것에 고마웠다고 말해 보세요."}, {"t": "손해와 이익만 따지다 마음을 놓치고 있지는 않나요? 거래가 사람보다 앞서면 남는 것이 줄어듭니다.", "a": "계산을 접고 순수하게 도울 일 하나를 찾아보세요."}, {"t": "끝을 받아들이기 어려워 마무리를 미루고 있습니다. 미룬 끝은 사라지지 않고 무게만 키웁니다.", "a": "미루던 정리를 15분만 해 보세요."}], "topics": {"love": {"upright": "끝난 관계를 정리하거나 새 관계를 위한 자리를 만드는 시기입니다.", "reversed": "지나간 관계에 마음이 묶여 있지 않은지 살펴보세요."}, "work": {"upright": "프로젝트를 마무리하고 다음 일로 넘어가기 좋은 때입니다.", "reversed": "끝내야 할 일을 끌고 있습니다. 기한을 정하세요."}, "self": {"upright": "정리가 마음을 가볍게 합니다.", "reversed": "놓지 못한 것이 마음의 무게가 되고 있습니다."}}, "myth": "지저와 상업의 신. 울다하의 수호신이며 날달 교단이 도시의 중심 종교 집단입니다. 오쉬온이 마그마로 빚었고, 죽은 자의 영혼을 돌보며 노피카의 분노를 달래는 역할을 맡았습니다.", "lv": 0, "kind": "god", "kw": {"up": ["마무리", "정리", "돌봄", "교환"], "rev": ["집착", "미룬 끝", "계산 과잉", "놓지 못함"]}}, {"id": "nophica", "name": "노피카", "role": "대지와 풍요의 여신", "el": "earth", "month": 11, "series": "성월", "major": "여제", "num": "III", "moon": "성6월 (땅 성월)", "up": [{"t": "노피카는 세계를 생명으로 채운 신입니다. 뿌린 만큼 자라는 것이 눈에 보이기 시작하는 때입니다. 급히 거두려 하지 말고 자라는 속도를 존중하세요.", "a": "키우고 있는 일이나 관계에 오늘 시간을 조금 더 쓰세요."}, {"t": "그리다니아 사람들은 교단 없이도 노피카를 자신들의 여신으로 모십니다. 이름 없는 신뢰가 가장 깊을 때가 있습니다. 지금 곁에서 묵묵히 있어 주는 사람을 떠올려 보세요.", "a": "그 사람에게 고맙다는 말을 전하세요."}, {"t": "풍요는 가진 것을 나눌 때 커집니다. 당신이 가진 시간과 마음의 여유를 필요한 곳에 조금 내어 주세요.", "a": "작은 친절 하나를 먼저 실천해 보세요."}], "rev": [{"t": "노피카는 자신이 만든 생명을 전쟁으로 잃은 신이기도 합니다. 돌보던 것을 잃은 슬픔과 분노가 아직 남아 있을 수 있습니다. 감정이 올라온다면 억누르지 말고 인정하세요.", "a": "오늘 스스로에게 괜찮다고 말해 주세요."}, {"t": "누군가를 돌보느라 자신을 돌보지 못하고 있습니다. 가꾸는 손이 지치면 열매도 맺기 어렵습니다.", "a": "자신을 위한 휴식 시간을 먼저 잡으세요."}, {"t": "지나친 보호가 상대의 성장을 막고 있을 수 있습니다. 키우는 것과 붙잡는 것은 다릅니다.", "a": "맡기고 지켜볼 수 있는 일 하나를 정하세요."}], "topics": {"love": {"upright": "돌봄과 신뢰가 관계를 키웁니다. 곁의 사람을 따뜻하게 대하세요.", "reversed": "상대를 너무 감싸고 있지는 않나요? 스스로 해 볼 여지를 주세요."}, "work": {"upright": "꾸준히 키운 일이 결실을 맺기 시작합니다.", "reversed": "돌보는 일이 많아 본인 일이 밀리고 있습니다."}, "self": {"upright": "스스로를 돌보면 에너지가 채워집니다.", "reversed": "남을 챙기느라 자신을 잊고 있습니다."}}, "myth": "대지와 풍요의 여신. 살리아크와 아제마의 딸이며 리믈렌과 자매입니다. 세계를 생명으로 채운 신이고, 그리다니아 사람들이 여신으로 모시지만 별도의 교단은 없습니다.", "lv": 0, "kind": "god", "kw": {"up": ["풍요", "양육", "생명력", "나눔"], "rev": ["자기 돌봄 부족", "과보호", "슬픔과 분노", "의존"]}}, {"id": "althyk", "name": "알디크", "role": "시공과 중력의 신", "el": "earth", "month": 12, "series": "영월", "major": "세계", "num": "XXI", "moon": "영6월 (땅 영월)", "up": [{"t": "알디크는 시공과 중력의 신이며, 소용돌이에서 가장 먼저 나타나 무게를 주어 땅과 하늘을 갈랐습니다. 세계가 서 있을 자리를 만든 신이 건네는 카드입니다. 지금 하는 일이 한 바퀴를 돌아 제자리를 찾는 때입니다.", "a": "오늘 끝낸 일 하나를 완성된 것으로 인정해 주세요."}, {"t": "세계 카드는 한 주기가 완성되는 순간을 뜻합니다. 중력이 모든 것을 한 자리로 모으듯, 흩어져 있던 노력이 하나로 모입니다. 지금까지의 길이 헛되지 않았다는 확인이 옵니다.", "a": "지금까지 해 온 일 중 가장 뿌듯한 것 하나를 적어 보세요."}, {"t": "알디크는 니메이아와 함께 아제마와 메느피나, 낮과 밤의 두 자매를 낳았습니다. 서로 다른 둘을 하나의 세계 안에 품는 힘이 이 카드에 있습니다.", "a": "의견이 다른 사람 사이에서 공통점 하나를 찾아보세요."}], "rev": [{"t": "한 바퀴를 거의 다 돌았는데 마지막 한 칸이 비어 있습니다. 중력은 끝까지 당기는 힘이어서, 마무리를 미룰수록 무게가 커집니다. 완성이 가까워졌다는 신호이기도 합니다.", "a": "마지막으로 남은 일 하나만 오늘 끝내 보세요."}, {"t": "무게는 때로 짐이 됩니다. 알디크가 준 중력처럼 지켜야 할 것이 많아 어깨가 무거울 수 있습니다. 모든 것을 한꺼번에 지키려 하지 마세요.", "a": "내려놓아도 되는 의무 하나를 골라 보세요."}, {"t": "같은 자리에서 한 주기를 반복하고 있다는 느낌이 들 수 있습니다. 시간은 흐르는데 서 있는 자리가 그대로라면, 다음 주기를 위해 무엇을 닫아야 하는지 살펴보세요.", "a": "이번 주기를 닫기 위해 남은 일을 한 줄로 적어 보세요."}], "topics": {"love": {"upright": "관계가 한 단계 완성되거나 안정되는 시기입니다. 오래 쌓은 신뢰를 인정해 주세요.", "reversed": "마지막 한 걸음이 필요한 관계가 있습니다. 미룬 대화를 꺼내 보세요."}, "work": {"upright": "프로젝트가 한 주기를 마무리하는 시기입니다. 성과를 정리해 기록해 두세요.", "reversed": "끝이 가까운데 마무리가 늦어지고 있습니다. 남은 일을 나눠 처리하세요."}, "self": {"upright": "지금까지의 여정이 의미를 얻는 때입니다.", "reversed": "완성을 기다리다 지친 마음을 쉬게 하세요."}}, "myth": "시공과 중력의 신. 소용돌이에서 가장 먼저 나타나 무게와 중력으로 땅과 하늘을 나눈 신입니다. 니메이아와 함께 아제마와 메느피나를 낳았습니다.", "lv": 0, "kind": "god", "kw": {"up": ["완성", "통합", "한 주기", "안정"], "rev": ["마무리 지연", "무거운 책임", "반복되는 주기", "미완"]}}, {"id": "emet-selch", "name": "에메트셀크", "role": "아씨엔 가운데 하나", "el": "star", "month": null, "series": null, "major": "황제", "num": "IV", "moon": null, "up": [{"t": "에메트셀크는 한 제국을 세운 인물이 마지막으로 쓴 이름 뒤에도 있었습니다. 황제 카드는 틀을 세우고 이끄는 힘을 뜻합니다. 지금 당신에게 필요한 것은 아이디어가 아니라 그것이 설 자리와 규칙입니다.", "a": "하려는 일의 기본 규칙 세 가지를 먼저 정해 보세요."}, {"t": "그는 사라진 아마우로트의 영광을 기억하며 그 모습을 그대로 다시 지어 낼 만큼 지키려는 마음이 강합니다. 질서를 지키는 힘은 무언가를 진심으로 아끼는 데서 나옵니다. 내가 무엇을 지키려는지가 분명할수록 흔들리지 않습니다.", "a": "지키고 싶은 것 하나를 적고 이유를 한 줄로 써 보세요."}, {"t": "책임을 맡은 사람은 감정보다 결과를 먼저 봐야 할 때가 있습니다. 이 카드는 지금 한 걸음 물러서서 전체를 보라고 합니다. 기준이 분명하면 선택이 쉬워집니다.", "a": "결정을 내리기 전에 기준 두 가지를 먼저 정하세요."}], "rev": [{"t": "그는 지금의 사람들을 두고 별을 맡을 자격이 없다고 단정했습니다. 이 카드가 뒤집히면 기준이 높은 만큼 사람을 쉽게 못 믿게 되었는지 돌아보라는 뜻입니다. 확신이 클수록 다른 사람의 이유를 한 번 더 들어 보세요.", "a": "내가 단정했던 사람의 이유를 한 번 더 들어 보세요."}, {"t": "지나간 영광에 마음이 묶여 지금을 보지 못하고 있을 수 있습니다. 옛 모습을 그대로 복원하는 일은 큰 정성이지만 그 안에서는 새 것이 자라지 않습니다.", "a": "예전 방식 하나를 오늘 다르게 해 보세요."}, {"t": "규칙을 내세워 다른 사람의 이야기를 막고 있지는 않나요? 질서는 사람을 지키기 위해 있는 것입니다.", "a": "규칙 하나가 누구에게 불편한지 확인해 보세요."}], "topics": {"love": {"upright": "관계의 기준과 약속을 분명히 하면 안정됩니다.", "reversed": "상대에게 높은 기준만 대고 있지는 않나요? 기대를 말로 조율해 보세요."}, "work": {"upright": "체계와 규칙을 세우는 일이 성과로 이어집니다.", "reversed": "권한을 쥐고 놓지 않아 일이 막히고 있습니다. 위임하세요."}, "self": {"upright": "원칙이 나를 지켜 줍니다.", "reversed": "원칙이 나를 가두고 있지는 않은지 살펴보세요."}}, "myth": "아씨엔 가운데 하나이며 칠흑의 반역자의 중심 적대자입니다. 마지막 모습이 가렐 제국의 시조 솔루스 조스 갈부스였습니다. 잃어버린 고향 아마우로트에 대한 애착이 깊고 지금의 사람들을 별을 맡을 자격이 없다고 말합니다.", "lv": 2, "kind": "npc", "kw": {"up": ["질서", "권위", "기반", "책임"], "rev": ["독단", "경직", "과거에 매임", "불신"]}}, {"id": "louisoix", "name": "루이수아", "role": "샬레이안의 현자", "el": "star", "month": null, "series": null, "major": "교황", "num": "V", "moon": null, "up": [{"t": "루이수아는 샬레이안의 현자로서 지식을 사람들에게 전하는 일을 맡았습니다. 아는 것을 혼자 쥐지 않고 다음 사람에게 건네는 것이 스승의 몫입니다. 지금 당신이 배운 것도 누군가에게 길이 될 수 있습니다.", "a": "오늘 배운 것 하나를 다른 사람에게 설명해 보세요."}, {"t": "위기의 순간에 그는 열두 신의 힘을 빌려 직접 앞에 나섰고, 끝내 자신을 내어 에오르제아를 지켰습니다. 가르치는 사람은 말뿐 아니라 태도로도 가르칩니다. 이 카드는 신념을 행동으로 보여 줄 때가 왔다고 말합니다.", "a": "말로만 해 온 다짐 하나를 오늘 행동으로 옮겨 보세요."}, {"t": "손주들은 그가 지킨 땅을 직접 보려고 에오르제아를 돌아다닙니다. 남긴 것은 시간이 지나 다른 사람의 걸음이 됩니다. 조급해하지 말고 심은 것을 믿어 보세요.", "a": "오래전 도움을 준 사람 한 명에게 감사 인사를 전하세요."}], "rev": [{"t": "옳다고 믿는 것을 지키려다 다른 의견을 듣지 못하고 있지는 않나요? 스승도 틀릴 수 있습니다. 확신이 클수록 한 번 더 확인하세요.", "a": "반대 의견 한 가지를 끝까지 들어 보세요."}, {"t": "모든 책임을 혼자 짊어지려 하면 지키려던 사람들까지 멀어집니다. 짐을 나누는 것은 약함이 아니라 믿음입니다.", "a": "맡길 수 있는 일 하나를 정해 부탁해 보세요."}, {"t": "전하고 싶은 말이 있었는데 때를 놓치고 있습니다. 중요한 말은 완벽한 문장보다 빠른 전달이 낫습니다.", "a": "하고 싶었던 말을 짧게라도 오늘 전해 보세요."}], "topics": {"love": {"upright": "서로를 성장시키는 관계입니다. 가르치고 배우는 균형을 지키세요.", "reversed": "가르치려 드는 말투가 거리를 만들고 있지 않은지 살펴보세요."}, "work": {"upright": "후배나 동료를 이끄는 역할이 인정받습니다. 지식을 정리해 공유하세요.", "reversed": "혼자 다 알아서 하려다 병목이 생기고 있습니다. 위임하세요."}, "self": {"upright": "스스로 세운 원칙이 흔들릴 때 나침반이 되어 줍니다.", "reversed": "원칙이 족쇄가 되고 있지는 않은지 점검해 보세요."}}, "myth": "샬레이안의 현자이자 지식인 모임을 이끈 스승입니다. 알피노와 알리제의 할아버지이며, 제7재해 때 열두 신의 힘으로 달 달라가브를 막으려 했고, 마지막에는 불사조가 되어 재해를 끝냈습니다.", "lv": 0, "kind": "npc", "kw": {"up": ["전수", "스승", "신념", "책임"], "rev": ["고집", "과한 짐", "전하지 못한 말", "독단"]}}, {"id": "alphinaud-alisaie", "name": "알피노와 알리제", "role": "샬레이안의 쌍둥이 남매", "el": "star", "month": null, "series": null, "major": "연인", "num": "VI", "moon": null, "up": [{"t": "알피노는 생각으로, 알리제는 행동으로 문제에 다가갑니다. 방식은 달라도 같은 곳을 향하면 서로의 빈자리를 채워 줍니다. 지금 곁에 있는 사람과의 다름을 약점으로만 보지 마세요.", "a": "의견이 다른 사람의 장점 하나를 찾아 말해 보세요."}, {"t": "쌍둥이는 같은 집에서 자랐지만 같은 사람은 아닙니다. 가까울수록 서로의 몫을 인정해 주는 일이 중요합니다. 이 카드는 관계의 선택과 약속을 가리킵니다.", "a": "가까운 사람에게 바라는 점 하나를 부드럽게 말해 보세요."}, {"t": "한 사람이 앞서고 한 사람이 뒤를 지킬 때 팀은 가장 멀리 갑니다. 역할을 나누고 서로 믿는 것이 조화의 시작입니다.", "a": "오늘 하는 일에서 서로의 역할을 한 줄로 정리해 보세요."}], "rev": [{"t": "가까운 사이일수록 말이 날카로워지기 쉽습니다. 이기려는 마음이 앞서면 같은 편이라는 사실을 잊게 됩니다.", "a": "말하기 전에 한 번 숨을 고르고 말해 보세요."}, {"t": "서로 다른 길을 가고 싶어 하는 마음이 충돌하고 있을 수 있습니다. 어느 한쪽이 틀린 것이 아니라 속도와 방향이 다를 뿐입니다.", "a": "서로가 원하는 것을 각각 한 줄로 적어 비교해 보세요."}, {"t": "걱정이 앞서 상대를 보호하려다 오히려 답답하게 하고 있지는 않나요? 믿고 지켜보는 것도 도움입니다.", "a": "손을 내밀기 전에 상대가 요청했는지 확인해 보세요."}], "topics": {"love": {"upright": "서로 다른 점이 매력으로 보이는 시기입니다. 약속과 선택이 관계를 깊게 합니다.", "reversed": "작은 말다툼이 쌓이고 있습니다. 이기는 대화는 그만두세요."}, "work": {"upright": "역할이 다른 사람과 협업하기 좋은 때입니다.", "reversed": "방식이 달라 일정이 어긋날 수 있습니다. 기준을 맞추세요."}, "self": {"upright": "자신 안의 신중함과 대담함이 균형을 이룹니다.", "reversed": "머리와 마음이 다른 말을 하고 있습니다. 어느 쪽에 귀 기울일지 정하세요."}}, "myth": "루이수아의 손주인 쌍둥이 남매입니다. 알피노는 말과 계획으로, 알리제는 검과 행동으로 앞에 서는 성향이라 서로 다른 점이 서로를 채웁니다.", "lv": 0, "kind": "npc", "kw": {"up": ["조화", "유대", "상호 보완", "협력"], "rev": ["엇갈림", "경쟁", "고집 대립", "소통 부족"]}}, {"id": "warrior-of-light", "name": "빛의 전사", "role": "에오르제아의 모험가", "el": "star", "month": null, "series": null, "major": "힘", "num": "VIII", "moon": null, "up": [{"t": "모험가는 힘으로만 이기지 않습니다. 길게 걸어온 시간과 한 번 더 일어난 경험이 쌓여 단단함이 됩니다. 지금 겪는 어려움도 그 길 위의 한 구간입니다.", "a": "오늘 버틴 나를 인정하는 말을 하나 건네 보세요."}, {"t": "이 카드의 힘은 상대를 누르는 힘이 아니라 자기 마음을 다스리는 힘입니다. 부드럽게 대할수록 거친 일도 다룰 수 있습니다.", "a": "화가 나는 일 앞에서 천천히 세 번 숨을 쉬어 보세요."}, {"t": "에오르제아의 모험가는 늘 새로운 곳에서 새로운 사람을 만납니다. 낯선 일을 두려워하지 않는 용기가 지금 필요합니다.", "a": "한 번도 해 보지 않은 작은 일을 하나 시도해 보세요."}], "rev": [{"t": "오래 달려 온 사람은 어느 순간 지칩니다. 지쳤다는 사실을 인정하는 것도 용기입니다. 쉬는 시간이 다음 걸음의 힘이 됩니다.", "a": "오늘은 일정 하나를 줄이고 쉬세요."}, {"t": "두려움이 판단을 흐리고 있습니다. 두려움은 없애는 것이 아니라 안고 가는 것입니다. 한 걸음만 걸어도 충분합니다.", "a": "두려운 일의 가장 작은 첫 단계를 정해 보세요."}, {"t": "버티는 일이 습관이 되어 쉴 줄 모르게 되었을 수 있습니다. 참는 것과 견디는 것은 다릅니다.", "a": "참고 있는 일 하나를 말로 꺼내 보세요."}], "topics": {"love": {"upright": "부드러운 태도가 관계를 지킵니다. 힘을 빼고 다가가세요.", "reversed": "너무 참고 있지는 않나요? 마음을 말해도 괜찮습니다."}, "work": {"upright": "어려운 과제를 끝까지 해내는 힘이 있습니다.", "reversed": "무리한 일정으로 지쳐 있습니다. 우선순위를 줄이세요."}, "self": {"upright": "스스로를 믿어도 좋은 시기입니다.", "reversed": "휴식이 필요한 때입니다."}}, "myth": "에오르제아를 오가며 여러 사건을 겪어 온 모험가입니다. 이 카드는 특정 이야기보다 시련 앞에서 포기하지 않는 마음을 뜻합니다.", "lv": 0, "kind": "player", "kw": {"up": ["용기", "인내", "내면의 힘", "부드러운 강함"], "rev": ["자신감 하락", "지침", "무리한 버팀", "두려움"]}}, {"id": "hythlodaeus", "name": "위리앙제", "role": "아마우로트 건축국의 수장", "el": "star", "month": null, "series": null, "major": "은둔자", "num": "IX", "moon": null, "up": [{"t": "은둔자 카드는 등불을 들고 홀로 걷는 사람입니다. 위리앙제는 새로운 개념을 살피고 평가하는 일을 맡았던 사람으로, 겉으로 드러나는 것보다 안쪽의 뜻을 보려 했습니다. 지금은 바깥 소리를 줄이고 내 안의 기준을 점검할 때입니다.", "a": "오늘 한 시간은 알림을 끄고 생각을 정리해 보세요."}, {"t": "가까운 친구에게 속마음을 다 말하지 않아도 서로를 깊이 이해하는 사이가 있습니다. 그는 에메트셀크와 아젬 두 사람 곁에서 그런 친구였습니다. 멀리 있어도 닿는 마음이 지금 당신 곁에도 있습니다.", "a": "오랜 친구에게 안부를 한 줄 보내 보세요."}, {"t": "마지막 날이 다가왔을 때 그는 자신이 맡을 몫을 알고 조용히 받아들였습니다. 이 카드는 스스로 맡을 일을 분명히 알게 되는 때라고 말합니다. 크게 외치지 않아도 해야 할 일이 보입니다.", "a": "내가 지금 맡은 일 중 가장 중요한 하나를 적어 보세요."}], "rev": [{"t": "혼자 생각하는 시간이 길어져 어느새 사람들과 거리가 생겼을 수 있습니다. 등불은 혼자 들 수 있어도 길은 함께 갈 수 있습니다. 한 사람에게라도 지금 생각을 나눠 보세요.", "a": "생각 하나를 믿는 사람에게 말로 꺼내 보세요."}, {"t": "모든 것을 혼자 짊어지려 하면 마음의 무게가 커집니다. 깨달음이 너무 늦게 오지 않도록 지금 도움을 청해도 됩니다.", "a": "도움이 필요한 일 하나를 정해 부탁하세요."}, {"t": "결정을 미루며 안으로만 숨고 있지는 않나요? 성찰은 행동으로 이어질 때 의미가 있습니다.", "a": "고민 중인 일의 다음 행동 하나를 오늘 정하세요."}], "topics": {"love": {"upright": "말보다 곁에 머무는 시간이 마음을 전합니다.", "reversed": "혼자 삭이지 말고 마음을 나눠 보세요."}, "work": {"upright": "혼자 집중해 깊이 파고들기 좋은 시기입니다.", "reversed": "고립되어 정보가 막히고 있습니다. 소통 창구를 열어 두세요."}, "self": {"upright": "내면의 소리가 분명해집니다.", "reversed": "외로움이 커졌다면 사람과의 연결을 챙기세요."}}, "myth": "아마우로트 사람으로 건축국의 수장입니다. 에메트셀크와 아젬의 가까운 친구이며, 마지막 날이 다가왔을 때 조디아크를 부르는 일을 돕기 위해 스스로를 바쳤습니다.", "lv": 3, "kind": "npc", "kw": {"up": ["성찰", "내면의 빛", "우정", "깊은 이해"], "rev": ["고립", "회피", "늦은 깨달음", "홀로 짊어짐"]}}, {"id": "raubahn", "name": "라우반", "role": "울다하의 불꽃 장군", "el": "star", "month": null, "series": null, "major": "정의", "num": "XI", "moon": null, "up": [{"t": "라우반은 고향이 무너진 뒤 낯선 도시 울다하에서 검투사로 싸워 자유를 얻은 사람입니다. 잃은 자리에서도 원칙을 놓지 않았고, 그 힘으로 불사대를 세웠습니다. 정의는 큰 구호보다 지킬 사람 앞에 서는 책임에서 나옵니다.", "a": "오늘 정한 약속 하나를 끝까지 지켜 보세요."}, {"t": "균형을 지킨다는 것은 어느 쪽도 편들지 않는 것이 아니라 사실에 기대는 일입니다. 이 카드는 감정을 잠시 내려두고 근거를 보라고 말합니다.", "a": "판단하기 전에 사실만 세 줄로 적어 보세요."}, {"t": "자신을 살려 준 이에게 끝까지 의리를 지키는 사람입니다. 권력 가까이에 있어도 병사와 시민을 먼저 생각하는 태도가 이 카드에 담겨 있습니다. 자리가 높아질수록 지켜야 할 것이 분명해야 합니다.", "a": "내가 지켜야 하는 우선순위 하나를 정리해 보세요."}], "rev": [{"t": "원칙을 지키는 일이 융통성 없는 고집으로 변하고 있지는 않나요? 공정함에는 때로 사정을 헤아리는 시간도 필요합니다.", "a": "한 번 더 상대의 사정을 물어보세요."}, {"t": "한쪽의 이야기만 듣고 판단한 일이 있을 수 있습니다. 균형은 양쪽을 들은 다음에 기웁니다.", "a": "판단을 미루고 다른 쪽 이야기도 들어 보세요."}, {"t": "책임이 무거워 압박을 느끼고 있습니다. 모든 판단을 혼자 내리려 하면 흔들립니다.", "a": "믿을 만한 사람에게 의견을 구해 보세요."}], "topics": {"love": {"upright": "정직한 대화가 신뢰를 만듭니다. 약속을 가볍게 여기지 마세요.", "reversed": "한쪽만 참고 있지는 않나요? 서로의 몫을 공평하게 나눠 보세요."}, "work": {"upright": "원칙과 규정이 힘이 되는 시기입니다. 기록과 근거를 남기세요.", "reversed": "규정에만 매달려 기회를 놓치고 있습니다."}, "self": {"upright": "스스로에게 공정하게 대할 수 있습니다.", "reversed": "자신에게 너무 엄격한 잣대를 대고 있지는 않나요?"}}, "myth": "알라미고 출신으로, 고향이 무너진 뒤 울다하에서 검투사가 되어 자유를 얻은 인물입니다. 울다하 군을 불사대로 재편해 이끄는 불꽃 장군이며 \"알라미고의 황소\"라 불립니다.", "lv": 0, "kind": "npc", "kw": {"up": ["공정", "원칙", "책임", "균형"], "rev": ["편향", "경직", "불공정", "압박"]}}, {"id": "haurchefant", "name": "오르슈팡", "role": "이슈가르드의 수호 기사", "el": "star", "month": null, "series": null, "major": "매달린 사람", "num": "XII", "moon": null, "up": [{"t": "이 카드는 무언가를 내려놓는 대신 다른 것을 얻는 때를 가리킵니다. 오르슈팡은 처음 만난 모험가에게 마음을 열고 끝까지 편이 되어 준 사람입니다. 대가 없이 건넨 신뢰는 시간이 지나도 사라지지 않습니다.", "a": "가까운 사람에게 먼저 도움이 필요한지 물어보세요."}, {"t": "매달린 사람은 거꾸로 서서 세상을 다르게 보는 인물입니다. 지금 막혀 있다면 해결책이 아니라 관점이 필요한 것일 수 있습니다. 같은 일을 반대편에서 바라보세요.", "a": "고민 중인 일을 상대의 입장에서 한 줄로 다시 써 보세요."}, {"t": "누군가를 위해 시간이나 마음을 쓰는 일은 손해처럼 보여도 관계에 오래 남습니다. 다만 나를 잃지 않는 선이 필요합니다.", "a": "내가 줄 수 있는 도움의 범위를 미리 정해 보세요."}], "rev": [{"t": "희생이 습관이 되어 아무도 요청하지 않은 짐까지 지고 있지는 않나요? 헌신은 선택일 때 빛납니다.", "a": "오늘 하나는 거절해 보세요."}, {"t": "내려놓아야 할 때를 알면서도 붙들고 있습니다. 놓지 않으면 새 관점도 오지 않습니다.", "a": "붙들고 있는 일 하나를 일주일만 미뤄 두세요."}, {"t": "지쳐 있는 자신을 돌보지 않고 남만 챙기고 있습니다. 쓰러지면 도울 수 없습니다.", "a": "오늘은 쉬는 시간을 먼저 일정에 넣으세요."}], "topics": {"love": {"upright": "상대를 위해 한 걸음 물러나는 마음이 관계를 깊게 합니다.", "reversed": "일방적으로 주기만 하고 있다면 균형을 돌아보세요."}, "work": {"upright": "잠시 멈추고 관점을 바꾸면 해법이 보입니다.", "reversed": "떠안은 일이 많아 본업이 밀리고 있습니다."}, "self": {"upright": "비우고 나면 새로운 시각이 들어옵니다.", "reversed": "자신을 소모하는 방식을 멈춰야 합니다."}}, "myth": "이슈가르드의 귀족 가문 사람으로 모험가를 따뜻하게 맞아 주고 끝까지 편이 되어 준 인물입니다. 이 카드에는 창천 이야기가 담겨 있어 신생만 진행한 사람에게는 스포일러가 될 수 있습니다.", "lv": 1, "kind": "npc", "kw": {"up": ["희생", "내려놓음", "관점의 전환", "헌신"], "rev": ["헛된 희생", "집착", "과한 자기 소모", "미루기"]}}, {"id": "graha-tia", "name": "그라하 티아", "role": "수정공으로 불린 이", "el": "star", "month": null, "series": null, "major": "절제", "num": "XIV", "moon": null, "up": [{"t": "수정공은 한 세계를 구하겠다는 뜻으로 약 90년을 보낸 사람입니다. 절제는 서두르지 않고 한 방향으로 오래 가는 힘을 뜻합니다. 지금 걸음이 느려 보여도 같은 방향으로 가는 한 쌓이고 있습니다.", "a": "하루에 15분씩 같은 일에 시간을 쓰겠다고 정해 보세요."}, {"t": "두 세계 사이에서 균형을 맞추는 일은 어느 한쪽만 편들어서는 되지 않습니다. 이 카드는 서로 다른 둘을 이어 주는 역할을 말합니다. 의견이 갈린 사람들 사이에서 연결 고리를 찾아보세요.", "a": "대립하는 두 사람의 공통 목표를 한 문장으로 적어 보세요."}, {"t": "몸이 점점 굳어 가는 상황에서도 그는 에테르로 그것을 움직여 계속 나아갔습니다. 방법을 바꿔 가며 버티는 것도 지혜입니다. 지금 막힌 곳이 있다면 힘 대신 방식을 바꿔 보세요.", "a": "막힌 일 하나를 다른 방식으로 시도해 보세요."}], "rev": [{"t": "오랫동안 홀로 버텨 온 마음은 사람들과 거리가 생기기 쉽습니다. 혼자 다 감당하는 것이 절제는 아닙니다. 필요한 순간에는 곁의 사람에게 기대도 됩니다.", "a": "믿는 사람 한 명에게 지금 상황을 짧게 알려 주세요."}, {"t": "너무 오래 참아 균형이 한쪽으로 기울어 있습니다. 쉬지 않고 가는 것은 절제가 아니라 소모일 수 있습니다.", "a": "오늘 하루 쉬는 시간을 일정에 먼저 넣으세요."}, {"t": "목표를 향한 열의가 앞서 자신을 놓치고 있지는 않나요? 이루려는 것만큼 나도 지켜야 합니다.", "a": "오늘은 나를 위한 일을 하나 하세요."}], "topics": {"love": {"upright": "서두르지 않고 오래 쌓는 관계가 단단합니다.", "reversed": "혼자 참기만 하고 있다면 마음을 조금 꺼내 놓으세요."}, "work": {"upright": "꾸준함이 평가받는 시기입니다. 서로 다른 팀을 잇는 역할이 빛납니다.", "reversed": "무리한 일정으로 소모되고 있습니다. 속도를 조절하세요."}, "self": {"upright": "느려도 방향이 맞으면 충분합니다.", "reversed": "오래 참은 만큼 쉬는 일이 필요합니다."}}, "myth": "크리스탈 타워와 함께 나타난 인물로, 약 90년 동안 수정공이라는 이름으로 불렸습니다. 한 세계의 구원에 삶을 바쳤고, 몸이 크리스탈로 변해 가는 가운데서도 에테르로 그것을 움직여 버텼습니다.", "lv": 2, "kind": "npc", "kw": {"up": ["균형", "인내", "연결", "오랜 노력"], "rev": ["소모", "외로움", "불균형", "무리한 버팀"]}}, {"id": "ifrit", "name": "이프리트", "role": "불의 원시신", "el": "fire", "month": null, "series": null, "major": "악마", "num": "XV", "moon": null, "up": [{"t": "이프리트는 아말쟈족이 불러낸 불의 신입니다. 그들의 기도에는 빼앗긴 땅을 되찾겠다는 간절함이 가득했습니다. 간절함은 사람을 움직이는 큰 힘이지만 방향을 잃으면 불길처럼 번집니다. 지금 끌리는 것이 있다면 그 마음이 어디서 왔는지 먼저 보세요.", "a": "끌리는 것 하나를 떠올리고 이득과 대가를 각각 적어 보세요."}, {"t": "원시신은 믿는 이들의 숭배를 먹고 커지고, 때로는 사람의 마음을 붙들어 자기 사람으로 만듭니다. 악마 카드는 나쁜 일이 온다는 뜻이 아니라 내가 쥔 것인지 나를 쥔 것인지 보라는 뜻입니다. 갖고 싶은 마음이 크다는 것은 그만큼 중요한 것이 있다는 신호이기도 합니다.", "a": "가장 갖고 싶은 것 하나를 적고, 그것이 나를 키우는지 묶는지 표시해 보세요."}, {"t": "아말쟈족의 신화에서 이프리트는 원초의 불꽃 조각을 거대한 도마뱀에게 나눠 주었고, 거기서 첫 전사들이 태어났습니다. 불꽃은 힘을 주는 선물이기도 합니다. 열정은 쓰되 방향은 내가 쥐세요.", "a": "열정이 향한 일에 시간 한도를 정해 보세요."}], "rev": [{"t": "에코를 지닌 모험가는 원시신의 숭배에 휘둘리지 않았습니다. 사슬이 보이기 시작했다면 이미 절반은 풀린 것입니다. 매여 있던 습관이나 관계에서 벗어날 힘이 커지는 시기입니다.", "a": "끊고 싶은 습관 하나를 오늘 하루만 멈춰 보세요."}, {"t": "욕망을 억누르려고만 하면 오히려 더 커집니다. 부정하지 말고 이름을 붙여 바라보세요.", "a": "지금 끌리는 마음에 이름을 붙여 적어 보세요."}, {"t": "불이 꺼질 때 남는 것을 보세요. 지나간 열기가 식은 뒤에야 필요한 것이 무엇인지 분명해집니다.", "a": "하루 동안 충동 구매나 충동 결정을 미뤄 보세요."}], "topics": {"love": {"upright": "강하게 끌리는 마음이 있습니다. 집착과 애정을 구분해 보세요.", "reversed": "얽힌 관계를 정리할 용기가 생깁니다."}, "work": {"upright": "성과욕이 큰 시기입니다. 번아웃에 주의하세요.", "reversed": "일에 묶인 상태에서 벗어날 방법을 찾게 됩니다."}, "self": {"upright": "열정이 커집니다. 스스로 정한 선을 지키세요.", "reversed": "오랜 습관을 바꿀 기회입니다."}}, "myth": "불의 원시신입니다. 아말쟈족이 올다하 세력에 맞서 빼앗긴 성지를 되찾겠다는 간절한 기도로 불러냈고, 아말쟈족에게는 첫 전사를 낳은 불꽃의 신으로 전해집니다.", "lv": 0, "kind": "primal", "kw": {"up": ["욕망", "집착", "유혹", "열정"], "rev": ["해방", "벗어남", "자각", "끊어냄"]}}, {"id": "eulogia", "name": "에울로기아", "role": "열두 신이 하나가 된 모습", "el": "twelve", "month": null, "series": null, "major": "심판", "num": "XX", "moon": null, "up": [{"t": "열두 신은 사랑하는 이들을 위해 세운 기념비의 끝에서 하나로 합쳐졌습니다. 심판 카드는 오래 이어 온 일이 마지막 부름을 받는 때를 뜻합니다. 지금까지의 시간이 하나의 답으로 모입니다.", "a": "오래 이어 온 일의 지금 위치를 한 줄로 정리해 보세요."}, {"t": "에울로기아는 열두 신이 마지막으로 남긴 소원, 곧 자신들의 힘을 별에 돌려주려는 마음이었습니다. 받은 것을 돌려줄 때 마음이 가벼워집니다. 당신이 받은 도움을 누군가에게 돌려줄 수 있는 때입니다.", "a": "고마웠던 도움 하나를 떠올리고 같은 도움을 누군가에게 건네 보세요."}, {"t": "이 카드는 두 번째 기회라기보다 스스로를 깨우는 부름입니다. 오래 미룬 일이 있다면 이제 일어나라는 신호입니다. 답은 이미 당신 안에 있습니다.", "a": "미뤄 온 일 하나를 오늘 시작하세요."}], "rev": [{"t": "부름은 들렸는데 모른 척하고 있지는 않나요? 마무리를 미룰수록 마음은 더 무거워집니다. 끝맺는 일이 새 시작의 전제입니다.", "a": "마무리하지 않은 일 하나를 정하고 기한을 적어 보세요."}, {"t": "스스로를 지나치게 심판하고 있을 수 있습니다. 열두 신의 마지막 마음은 벌이 아니라 돌려줌이었습니다. 자신에게도 한 번 너그러워도 됩니다.", "a": "자신에게 한 말 중 가혹했던 것 하나를 고쳐 써 보세요."}, {"t": "이미 끝난 일을 놓지 못하고 되풀이해 곱씹고 있습니다. 끝을 받아들이는 것이 다음으로 넘어가는 첫걸음입니다.", "a": "지난 일을 한 번만 정리해 적고 덮어 두세요."}], "topics": {"love": {"upright": "관계를 한 단계 새로 정의할 시기입니다. 솔직한 대화가 도움이 됩니다.", "reversed": "지난 관계를 곱씹고 있습니다. 정리하고 넘어갈 시간입니다."}, "work": {"upright": "오랜 일이 평가나 전환점을 맞이합니다. 성과를 정리해 두세요.", "reversed": "마무리하지 못한 일이 발목을 잡습니다."}, "self": {"upright": "내면의 부름에 귀 기울이면 길이 열립니다.", "reversed": "자책을 멈추고 스스로를 인정하세요."}}, "myth": "열두 신이 사랑하는 인간들을 위해 세운 기념비의 끝에서, 세 신이 쓰러진 뒤 열두 신의 남은 존재가 하나로 합쳐진 모습입니다. 이들은 마지막 소원으로 자신들의 힘을 별에 돌려주려 했습니다.", "lv": 3, "kind": "myth", "kw": {"up": ["각성", "부름", "되돌림", "마무리"], "rev": ["외면", "자책", "미룬 부름", "끝맺지 못함"]}}];
-
-/* 원소별 문양. 선만 사용. */
-const LV = [
-  { key: 0, name: "신생까지", sub: "아직 창천 전이에요" },
-  { key: 1, name: "창천~홍련까지", sub: "칠흑 전이에요" },
-  { key: 2, name: "칠흑까지", sub: "효월 전이에요" },
-  { key: 3, name: "효월 이후까지", sub: "모든 이야기를 봤어요" }
-];
-const LOCK = ["", "창천 이후 내용", "칠흑 이후 내용", "효월 이후 내용"];
-const KIND = { god: "열두 신", npc: "인물", primal: "원시신", player: "모험가", myth: "신화" };
-
-const GLYPH = {
-  ice: '<g><path d="M50 8V92M12 29L88 71M12 71L88 29"/><path d="M42 16L50 24L58 16M42 84L50 76L58 84M14 40L24 37L22 27M86 60L76 63L78 73M14 60L24 63L22 73M86 40L76 37L78 27"/></g>',
-  water: '<g><path d="M10 34Q22 22 34 34T58 34T82 34"/><path d="M10 52Q22 40 34 52T58 52T82 52"/><path d="M18 70Q30 58 42 70T66 70T90 70"/></g>',
-  wind: '<g><path d="M12 36H62Q80 36 80 24Q80 14 70 14"/><path d="M12 54H78Q92 54 92 66Q92 78 80 78"/><path d="M12 72H46Q56 72 56 82Q56 90 48 90"/></g>',
-  lightning: '<g><path d="M58 6L24 54H46L38 94L76 42H54Z"/></g>',
-  fire: '<g><path d="M50 8Q64 30 72 44Q84 62 70 80Q60 92 50 92Q38 92 30 80Q18 62 32 44Q38 36 42 24Q46 36 50 40Q54 28 50 8Z"/><path d="M50 56Q58 68 54 78Q50 84 46 78Q42 68 50 56Z"/></g>',
-  star: '<g><path d="M50 6L58 42L94 50L58 58L50 94L42 58L6 50L42 42Z"/><circle cx="50" cy="50" r="9"/></g>',
-  twelve: '<g><circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="10"/><path d="M50 6V22M50 78V94M6 50H22M78 50H94M19 19L30 30M70 70L81 81M81 19L70 30M30 70L19 81"/></g>',
-  earth: '<g><path d="M50 8L88 50L50 92L12 50Z"/><path d="M12 50H88M50 8V92"/><path d="M31 29L69 71M69 29L31 71" stroke-opacity=".4"/></g>'
-};
-function glyph(el){ return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+GLYPH[el]+'</svg>'; }
-
-const pt = (cx, cy, r, i, n) => { const a = (i/n)*Math.PI*2 - Math.PI/2; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
-const f1 = v => v.toFixed(1);
-
-/* 카드 장식 모서리 */
-const ORN = '<path d="M7 31V7H31M229 7H253V31M7 389V413H31M229 413H253V389"/>'
-  + '<path stroke-width="1" d="M18 13L23 18L18 23L13 18ZM242 13L247 18L242 23L237 18ZM18 397L23 402L18 407L13 402ZM242 397L247 402L242 407L237 402Z"/>'
-  + '<path stroke-width="1" d="M130 3L134 7L130 11L126 7ZM130 409L134 413L130 417L126 413Z"/>';
-
-/* 카드 뒷면: 12각 별과 겹원 */
-function backArt(cx, cy, R, full){
-  let s = '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+f1(R*.86)+'" stroke-opacity=".5"/>';
-  for (let i=0;i<12;i++){
-    const [x1,y1] = pt(cx,cy,R*.86,i,12), [x2,y2] = pt(cx,cy,R*.86,(i+5)%12,12);
-    s += '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" stroke-opacity=".6"/>';
-  }
-  s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+f1(R*.3)+'" stroke-opacity=".7"/><circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="currentColor"/>';
-  if (full){
-    s += '<circle cx="'+cx+'" cy="'+cy+'" r="'+f1(R*1.24)+'" stroke-opacity=".35"/>';
-    for (let i=0;i<12;i++){
-      const [a1,b1] = pt(cx,cy,R*1.0,i,12), [a2,b2] = pt(cx,cy,R*1.14,i,12), [d1,d2] = pt(cx,cy,R*1.12,i+.5,12);
-      s += '<line x1="'+f1(a1)+'" y1="'+f1(b1)+'" x2="'+f1(a2)+'" y2="'+f1(b2)+'"/><circle cx="'+f1(d1)+'" cy="'+f1(d2)+'" r="1.3" fill="currentColor" stroke="none" opacity=".7"/>';
-    }
-    s += '<path d="M100 28L104 40L100 52L96 40ZM100 278L104 290L100 302L96 290Z" stroke-opacity=".6"/>';
-  }
-  return s;
-}
-
-/* 카드 앞면: 달 12칸이 도는 원판과 원소 문양 */
-function medallion(c){
-  const n = c.month || 0, astral = c.series === "성월";
-  let s = '<defs><pattern id="ht" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/></pattern>'
-        + '<radialGradient id="gl"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>';
-  s += '<circle cx="100" cy="100" r="93" fill="url(#ht)" stroke="none"/><circle cx="100" cy="100" r="66" fill="url(#gl)" stroke="none"/>';
-  s += '<circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="87" stroke-opacity=".5"/><circle cx="100" cy="100" r="62" stroke-opacity=".7"/><circle cx="100" cy="100" r="58" stroke-opacity=".3"/>';
-  for (let i=0;i<12;i++){
-    const [x1,y1] = pt(100,100,94,i,12), [x2,y2] = pt(100,100,99,i,12), [dx,dy] = pt(100,100,76,i,12);
-    s += '<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'"/>';
-    if (i === n-1){
-      s += '<circle cx="'+f1(dx)+'" cy="'+f1(dy)+'" r="3.8" fill="currentColor" stroke="none"/><circle cx="'+f1(dx)+'" cy="'+f1(dy)+'" r="7" stroke-opacity=".8"/>';
-    } else {
-      s += '<circle cx="'+f1(dx)+'" cy="'+f1(dy)+'" r="1.7" fill="currentColor" stroke="none" opacity=".55"/>';
-    }
-    const [mx,my] = pt(100,100,96.5,i+.5,12);
-    s += astral
-      ? '<path d="M'+f1(mx)+' '+f1(my-3.4)+'L'+f1(mx+1.8)+' '+f1(my)+'L'+f1(mx)+' '+f1(my+3.4)+'L'+f1(mx-1.8)+' '+f1(my)+'Z" fill="currentColor" stroke="none" opacity=".8"/>'
-      : '<circle cx="'+f1(mx)+'" cy="'+f1(my)+'" r="1.2" fill="currentColor" stroke="none" opacity=".7"/>';
-  }
-  s += '<path d="M100 36V164M36 100H164" stroke-opacity=".18"/>';
-  s += '<path d="M100 31L103 36L100 41L97 36ZM100 159L103 164L100 169L97 164ZM31 100L36 97L41 100L36 103ZM159 100L164 97L169 100L164 103Z" stroke-opacity=".8"/>';
-  s += '<g transform="translate(100 100) scale(.84) translate(-50 -50)" stroke-width="1" opacity=".3">'+GLYPH[c.el]+'</g>';
-  s += '<g transform="translate(64 64) scale(.72)" stroke-width="2.4">'+GLYPH[c.el]+'</g>';
-  return '<svg viewBox="-4 -4 208 208" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+c.name+' 카드 문양">'+s+'</svg>';
-}
-
-/* 날짜 시드 */
-function hash(s){ let h = 2166136261; for (let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function todayKey(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
-
-const $ = id => document.getElementById(id);
-const key = todayKey();
-$("today").textContent = key.replace(/-/g, ".");
-
-document.querySelectorAll(".orn").forEach(e => { e.innerHTML = ORN; });
-$("backart").innerHTML = backArt(100, 165, 62, true);
-
-/* 진행도 */
-const LK = "twelve-taro-level";
-let level = null;
-try { const v = parseInt(localStorage.getItem(LK), 10); if (v >= 0 && v <= 3) level = v; } catch(e){}
-const isOpen = c => level !== null && c.lv <= level;
-
-/* 도감 */
-const idxEl = $("idx");
-function renderIdx(){
-  idxEl.innerHTML = "";
-  CARDS.forEach((c, i) => {
-    const li = document.createElement("li");
-    if (isOpen(c)){
-      const mo = c.kind === "god" ? "양력 "+c.month+"월" : KIND[c.kind];
-      const sr = c.kind === "god" ? c.moon : c.major+" "+c.num;
-      li.innerHTML = '<button type="button" data-i="'+i+'"><span class="mo">'+mo+'</span><span class="nm">'+c.name+'</span><span class="sr">'+sr+'</span></button>';
-    } else {
-      li.innerHTML = '<button type="button" disabled aria-label="잠긴 카드, '+LOCK[c.lv]+'"><span class="mo">잠김</span><span class="nm">???</span><span class="sr">'+LOCK[c.lv]+'</span></button>';
-    }
-    idxEl.appendChild(li);
-  });
-}
-
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store = {
-  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-};
-const SK = "twelve-taro-" + key;
-let saved = null;
-try { saved = JSON.parse(store.get(SK) || "null"); } catch(e){ saved = null; }
-if (saved && (!CARDS[saved.i] || !isOpen(CARDS[saved.i]))) saved = null;
-
-let cur = null;
-function show(c, rev, mode, v){
-  v = v || 0;
-  cur = { c, rev, v, mode };
-  const e = EL[c.el];
-  document.documentElement.style.setProperty("--el", e.color);
-  const list = rev ? c.rev : c.up, r = list[v % list.length], dir = rev ? "rev" : "up";
-  $("art").innerHTML = medallion(c);
-  $("cnum").textContent = c.num;
-  $("art").classList.toggle("rev", rev);
-  $("cm").textContent = c.num + " · " + c.major;
-  $("cn").textContent = c.name;
-  $("dirtag").textContent = rev ? "역방향" : "정방향";
-  $("meta").innerHTML = (c.kind === "god"
-    ? '<span>양력 '+c.month+'월생</span><b>'+c.moon+'</b>'
-    : '<span>'+KIND[c.kind]+'</span>' + (e.label ? '<b>'+e.label+'</b>' : ''))
-    + '<span>'+c.major+' '+c.num+'</span><span>'+(rev?"역방향":"정방향")+'</span>';
-  $("name").innerHTML = c.name + '<small>'+c.role+'</small>';
-  $("rkw").textContent = (rev ? c.kw.rev : c.kw.up).join(" · ");
-  $("rbody").textContent = r.t;
-  $("ract").textContent = r.a;
-  $("rmyth").textContent = c.myth;
-  const T = c.topics, tl = [["사랑","love"],["일","work"],["나","self"]];
-  $("rtopics").innerHTML = tl.map(([k,id]) => T[id] ? '<li><b>'+k+'</b><span>'+T[id][rev?"reversed":"upright"]+'</span></li>' : "").join("");
-  $("reading").hidden = false;
-  updateShare();
-  document.querySelectorAll(".idx button").forEach(b => b.removeAttribute("aria-current"));
-  const b = document.querySelector('.idx button[data-i="'+CARDS.indexOf(c)+'"]');
-  if (b && mode !== "none") b.setAttribute("aria-current", "true");
-}
-
-function reveal(c, rev, kind, v){
-  $("card").classList.remove("flipped");
-  show(c, rev, kind, v);
-  requestAnimationFrame(() => requestAnimationFrame(() => $("card").classList.add("flipped")));
-  $("title").textContent = c.name + ", " + c.role;
-  if (kind === "daily"){
-    $("kicker").textContent = "오늘의 카드";
-    $("lead").textContent = "오늘 처음 고른 카드입니다. 다시 뽑아도 이 카드는 오늘의 카드로 남습니다.";
-  } else {
-    const t = CARDS[saved.i];
-    $("kicker").textContent = "다시 뽑은 카드";
-    $("lead").textContent = "오늘의 카드는 " + t.name + "입니다. 이 카드는 참고로만 보세요.";
-  }
-  if (matchMedia("(max-width: 760px)").matches) $("card").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-}
-
-function syncButtons(){
-  $("draw").textContent = saved ? "오늘의 카드 보기" : "카드 섞기";
-  $("again").hidden = !saved;
-}
-syncButtons();
-
-/* 카드 섞고 펼치기 */
-const fan = $("fan");
-let order = [], picked = false;
-function backSvg(){
-  return '<svg viewBox="0 0 64 104" fill="none" stroke="currentColor" stroke-width=".9"><rect x="4" y="4" width="56" height="96" stroke-opacity=".35"/>'+backArt(32,52,19,false)+'</svg>';
-}
-function shuffleArr(a){ for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
-
-function startShuffle(){
-  picked = false;
-  order = shuffleArr(CARDS.map((_, i) => i).filter(i => isOpen(CARDS[i]))).map(i => ({ i, rev: Math.random() < .4, v: Math.floor(Math.random()*3) }));
-  $("table").hidden = false;
-  fan.className = "fan locked";
-  fan.innerHTML = order.map((_, n) => '<button type="button" class="pick" data-n="'+n+'" aria-label="'+(n+1)+'번째 카드">'+backSvg()+'</button>').join("");
-  fan.scrollLeft = 0;
-  $("card").classList.remove("flipped");
-  $("reading").hidden = true;
-  $("dirtag").textContent = "";
-  $("hint").textContent = "카드를 섞는 중입니다.";
-  $("kicker").textContent = saved ? "다시 뽑기" : "오늘의 카드";
-  $("title").textContent = "마음이 끌리는 카드를 한 장 고르세요";
-  $("lead").textContent = "고른 카드는 바꿀 수 없습니다.";
-  const btns = [...fan.children];
-  const finish = () => { fan.classList.remove("locked"); $("hint").textContent = "마음이 끌리는 카드 한 장을 고르세요."; };
-  if (reduce){ finish(); return; }
-  const step = btns[1].getBoundingClientRect().left - btns[0].getBoundingClientRect().left;
-  const mid = (btns.length - 1) / 2;
-  const anims = btns.map((b, i) => {
-    const dx = (mid - i) * step, k = i % 2 ? 1 : -1;
-    return b.animate([
-      { transform: "translateX("+dx+"px) rotate(0deg)" },
-      { transform: "translateX("+(dx+10*k)+"px) rotate("+(5*k)+"deg)", offset: .25 },
-      { transform: "translateX("+(dx-10*k)+"px) rotate("+(-5*k)+"deg)", offset: .5 },
-      { transform: "translateX("+dx+"px) rotate(0deg)", offset: .7 },
-      { transform: "translateX(0) rotate(0deg)" }
-    ], { duration: 2000, easing: "ease-in-out" });
-  });
-  Promise.all(anims.map(a => a.finished)).then(finish).catch(finish);
-}
-
-fan.addEventListener("click", ev => {
-  const b = ev.target.closest(".pick");
-  if (!b || picked) return;
-  picked = true;
-  const { i, rev, v } = order[+b.dataset.n];
-  b.classList.add("chosen");
-  fan.classList.add("done");
-  $("hint").textContent = (+b.dataset.n + 1) + "번째 카드를 골랐습니다.";
-  const c = CARDS[i];
-  if (!saved){
-    saved = { i, rev, v };
-    store.set(SK, JSON.stringify(saved));
-    syncButtons();
-    reveal(c, rev, "daily", v);
-  } else {
-    reveal(c, rev, "again", v);
-  }
-});
-
-$("draw").addEventListener("click", () => {
-  if (saved){
-    $("table").hidden = true;
-    reveal(CARDS[saved.i], saved.rev, "daily", saved.v);
-  } else {
-    startShuffle();
-  }
-});
-$("again").addEventListener("click", startShuffle);
-
-idxEl.addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b) return;
-  const c = CARDS[+b.dataset.i];
-  $("card").classList.add("flipped");
-  show(c, false, "dex");
-  $("kicker").textContent = "도감";
-  $("title").textContent = c.name + ", " + c.role;
-  $("lead").textContent = "도감에서는 정방향 해석을 보여 줍니다.";
-  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-});
-
-/* 수호신 찾기: 양력 월 → 수호신 */
-const monthsEl = $("months");
-monthsEl.innerHTML = Array.from({length:12}, (_, i) => '<li><button type="button" data-m="'+(i+1)+'" aria-pressed="false">'+(i+1)+'월</button></li>').join("");
-monthsEl.addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b) return;
-  const m = +b.dataset.m, c = CARDS.find(x => x.kind === "god" && x.month === m);
-  monthsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  $("card").classList.add("flipped");
-  show(c, false, "dex", 0);
-  cur.mode = "guardian"; updateShare();
-  $("kicker").textContent = "내 수호신";
-  $("title").textContent = c.name + ", " + c.role;
-  $("lead").textContent = "양력 " + m + "월생의 수호신입니다. 정방향 해석을 보여 줍니다.";
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-});
-$("tofind").addEventListener("click", () => { $("finder").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
-
-/* 공유: 트위터 작성 창과 이미지 저장. 결과는 서버에 저장하지 않습니다 */
-const SITE_URL = "https://twelve-taro.web.app";   // 배포 주소. 비워 두면 지금 열린 주소를 씁니다. 빌드 스크립트가 채웁니다.
-function shareBase(){ return (SITE_URL || (location.origin !== "null" ? location.origin : "")).replace(/\/$/, ""); }
-function shareLink(c, rev, v){ return shareBase() + "/c/" + c.id + "/?r=" + (rev ? 1 : 0) + "&v=" + (v || 0); }
-function shareText(){
-  const { c, rev, mode } = cur, dir = rev ? " 역방향" : "";
-  if (c.lv > 0) return "이야기 스포일러가 포함된 카드를 뽑았어요 (" + LOCK[c.lv] + ")";
-  if (mode === "guardian") return "내 수호신은 " + c.name + "(" + c.role + ")입니다";
-  if (mode === "daily") return "오늘의 카드는 " + c.name + "(" + c.major + dir + ")입니다";
-  if (mode === "again") return "다시 뽑은 카드는 " + c.name + "(" + c.major + dir + ")입니다";
-  return c.name + "(" + c.major + "), " + c.role;
-}
-function updateShare(){
-  if (!cur) return;
-  const url = shareLink(cur.c, cur.rev, cur.v);
-  $("tw").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText() + " · 열두 신 타로")
-    + "&url=" + encodeURIComponent(url) + "&hashtags=" + encodeURIComponent("FF14,파판14");
-}
-function wrapText(ctx, text, maxW){
-  const lines = []; let line = "";
-  for (const ch of text){ const t = line + ch; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = ch.trim() ? ch : ""; } else line = t; }
-  if (line) lines.push(line);
-  return lines;
-}
-function savePng(){
-  const { c, rev, v } = cur, e = EL[c.el], W = 1080, H = 1350;
-  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const ctx = cv.getContext("2d"), serif = '"Noto Serif KR","Nanum Myeongjo","Batang",serif', sans = '"Noto Sans KR","Malgun Gothic",sans-serif';
-  ctx.fillStyle = "#0d1117"; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = "#b79a5c"; ctx.lineWidth = 2; ctx.strokeRect(40, 40, W - 80, H - 80);
-  ctx.strokeStyle = "rgba(183,154,92,.28)"; ctx.lineWidth = 1; ctx.strokeRect(58, 58, W - 116, H - 116);
-  ctx.textAlign = "center"; ctx.fillStyle = "#b79a5c"; ctx.font = "500 30px " + serif;
-  ctx.fillText(c.num, W / 2, 128);
-  const list = rev ? c.rev : c.up, r = list[(v || 0) % list.length];
-  let svg = medallion(c).replace(/currentColor/g, e.color).replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" ');
-  const img = new Image();
-  const done = () => {
-    ctx.textAlign = "center"; ctx.fillStyle = "#e8e3d4"; ctx.font = "600 76px " + serif;
-    ctx.fillText(c.name, W / 2, 900);
-    ctx.fillStyle = "#8d919b"; ctx.font = "400 30px " + sans;
-    ctx.fillText(c.role + " · " + c.major + " · " + (rev ? "역방향" : "정방향"), W / 2, 954);
-    ctx.fillStyle = e.color; ctx.font = "400 28px " + sans;
-    ctx.fillText((rev ? c.kw.rev : c.kw.up).join("  ·  "), W / 2, 1008);
-    if (c.lv === 0){
-      ctx.fillStyle = "#e8e3d4"; ctx.font = "400 30px " + sans;
-      wrapText(ctx, r.a, 800).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, W / 2, 1080 + i * 46));
-    } else {
-      ctx.fillStyle = "#8d919b"; ctx.font = "400 28px " + sans;
-      ctx.fillText("이야기 스포일러 포함 · " + LOCK[c.lv], W / 2, 1090);
-    }
-    ctx.fillStyle = "#8d919b"; ctx.font = "400 24px " + sans;
-    ctx.fillText("열두 신 타로 · 팬 제작 비상업 콘텐츠", W / 2, H - 92);
-    cv.toBlob(b => {
-      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "열두신타로-" + c.name + ".png";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    }, "image/png");
-  };
-  img.onload = () => {
-    ctx.save(); ctx.translate(W / 2, 470); if (rev) ctx.rotate(Math.PI); ctx.drawImage(img, -300, -300, 600, 600); ctx.restore(); done();
-  };
-  img.onerror = done;
-  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-$("savepng").addEventListener("click", () => { if (cur) savePng(); });
-
-/* 공유받은 링크(?c=카드&r=방향&v=문장) */
-function applyShared(){
-  const q = new URLSearchParams(location.search), id = q.get("c");
-  if (!id) return;
-  const c = CARDS.find(x => x.id === id);
-  if (!c || level === null) return;
-  if (!isOpen(c)){
-    $("reading").hidden = true; $("table").hidden = true; $("card").classList.remove("flipped");
-    $("kicker").textContent = "공유받은 카드";
-    $("title").textContent = "이야기 스포일러가 담긴 카드예요";
-    $("lead").textContent = LOCK[c.lv] + "이 담겨 있어 지금 진행도에서는 가려집니다. 위의 진행도를 바꾸면 볼 수 있습니다.";
-    return;
-  }
-  const rev = q.get("r") === "1", v = Math.max(0, Math.min(2, parseInt(q.get("v"), 10) || 0));
-  $("table").hidden = true; $("card").classList.add("flipped");
-  show(c, rev, "shared", v);
-  $("kicker").textContent = "공유받은 카드";
-  $("title").textContent = c.name + ", " + c.role;
-  $("lead").textContent = "다른 사람이 뽑은 카드입니다. 내 카드는 아래 버튼으로 따로 뽑을 수 있어요.";
-}
-
-/* 진행도 선택 */
-const gate = $("gate"), glist = $("gate-list");
-function updateLvBtn(){ $("lvbtn").textContent = level === null ? "진행도 선택" : "진행도: " + LV[level].name; }
-function openGate(){
-  glist.innerHTML = LV.map(l => '<li><button type="button" data-l="'+l.key+'" aria-pressed="'+(level===l.key)+'">'+l.name+'<small>'+l.sub+'</small></button></li>').join("");
-  gate.hidden = false;
-  const f = glist.querySelector('[aria-pressed="true"]') || glist.querySelector("button");
-  if (f) f.focus();
-}
-glist.addEventListener("click", ev => {
-  const b = ev.target.closest("button"); if (!b) return;
-  level = +b.dataset.l;
-  try { localStorage.setItem(LK, String(level)); } catch(e){}
-  if (saved && !isOpen(CARDS[saved.i])){ saved = null; try { localStorage.removeItem(SK); } catch(e){} }
-  gate.hidden = true;
-  renderIdx(); updateLvBtn(); syncButtons();
-  $("reading").hidden = true; $("table").hidden = true; $("card").classList.remove("flipped");
-  $("dirtag").textContent = ""; $("kicker").textContent = "오늘의 카드";
-  $("title").textContent = "에오르제아의 신이 오늘 건네는 한마디";
-  $("lvbtn").focus();
-  applyShared();
-});
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !gate.hidden && level !== null){ gate.hidden = true; } });
-$("lvbtn").addEventListener("click", openGate);
-renderIdx(); updateLvBtn();
-if (level === null) openGate(); else applyShared();
-
-/* 별빛 배경: 3겹이 서로 다른 속도로 흐르고, 밝은 별은 반짝이며, 가끔 별똥별이 지나갑니다 */
 (function(){
-  const cv = $("stars"), ctx = cv.getContext("2d");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w, h, raf, stars = [], shoot = null, nextShoot = 4000, px = 0, py = 0, tx = 0, ty = 0;
-  const LAYERS = [
-    { n: 1/9000,  r: [.3,.8],  a: [.25,.55], v: 3,  par: 4  },
-    { n: 1/22000, r: [.7,1.3], a: [.5,.85],  v: 7,  par: 10 },
-    { n: 1/90000, r: [1.2,2],  a: [.85,1],   v: 14, par: 22 }
-  ];
-  const rnd = (a,b) => a + Math.random()*(b-a);
-  function resize(){
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth; h = innerHeight;
-    cv.width = w*dpr; cv.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    stars = [];
-    LAYERS.forEach((L, li) => {
-      const n = Math.max(6, Math.round(w*h*L.n));
-      for (let i=0;i<n;i++) stars.push({ li, x: Math.random()*w, y: Math.random()*h, r: rnd(L.r[0],L.r[1]), a: rnd(L.a[0],L.a[1]), p: Math.random()*6.28, f: rnd(.0006,.0018), warm: Math.random() < .25 });
-    });
-    paint(0, 0);
-  }
-  function paint(t, dt){
-    ctx.clearRect(0,0,w,h);
-    px += (tx - px) * .04; py += (ty - py) * .04;
-    for (const s of stars){
-      const L = LAYERS[s.li];
-      if (!reduce){ s.x -= L.v*dt/1000; s.y += L.v*.35*dt/1000; if (s.x < -5) s.x = w+5; if (s.y > h+5) s.y = -5; }
-      const x = s.x + px*L.par, y = s.y + py*L.par;
-      const tw = reduce ? 1 : .72 + .28*Math.sin(t*s.f + s.p);
-      const a = Math.min(1, s.a*tw);
-      const c = s.warm ? "240,226,190" : "232,236,244";
-      if (s.li === 2){
-        const g = ctx.createRadialGradient(x,y,0,x,y,s.r*7);
-        g.addColorStop(0,"rgba("+c+","+(a*.55).toFixed(3)+")"); g.addColorStop(1,"rgba("+c+",0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,s.r*7,0,6.283); ctx.fill();
-        ctx.strokeStyle = "rgba("+c+","+(a*.5).toFixed(3)+")"; ctx.lineWidth = .6;
-        const k = s.r*5.5*tw;
-        ctx.beginPath(); ctx.moveTo(x-k,y); ctx.lineTo(x+k,y); ctx.moveTo(x,y-k); ctx.lineTo(x,y+k); ctx.stroke();
-      }
-      ctx.fillStyle = "rgba("+c+","+a.toFixed(3)+")";
-      ctx.beginPath(); ctx.arc(x,y,s.r,0,6.283); ctx.fill();
-    }
-    if (shoot){
-      shoot.life += dt;
-      const k = shoot.life / shoot.dur;
-      if (k >= 1) shoot = null;
-      else {
-        const x = shoot.x + shoot.dx*k, y = shoot.y + shoot.dy*k;
-        const tl = 90, len = Math.hypot(shoot.dx, shoot.dy), ux = shoot.dx/len, uy = shoot.dy/len;
-        const g = ctx.createLinearGradient(x,y,x-ux*tl,y-uy*tl);
-        const al = Math.sin(k*Math.PI);
-        g.addColorStop(0,"rgba(255,246,222,"+al.toFixed(3)+")"); g.addColorStop(1,"rgba(255,246,222,0)");
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-ux*tl,y-uy*tl); ctx.stroke();
-      }
-    }
-  }
-  let last = 0;
-  function loop(t){
-    const dt = Math.min(64, t - last); last = t;
-    if (!shoot){ nextShoot -= dt; if (nextShoot <= 0){
-      shoot = { x: rnd(w*.35,w*.95), y: rnd(0,h*.35), dx: -rnd(220,360), dy: rnd(90,170), dur: rnd(900,1300), life: 0 };
-      nextShoot = rnd(7000,14000);
-    } }
-    paint(t, dt);
-    raf = requestAnimationFrame(loop);
-  }
-  if (!reduce){
-    addEventListener("pointermove", e => { tx = (e.clientX / w - .5) * -1; ty = (e.clientY / h - .5) * -1; });
-  }
-  addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); if (!reduce){ last = performance.now(); raf = requestAnimationFrame(loop); } });
-  resize();
-  if (!reduce){ last = performance.now(); raf = requestAnimationFrame(loop); }
+  var d = new Date(), p = function(n){ return (n < 10 ? "0" : "") + n; };
+  var t = document.getElementById("today");
+  t.textContent = d.getFullYear() + ". " + p(d.getMonth() + 1) + ". " + p(d.getDate());
+  t.setAttribute("datetime", d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()));
 })();
 </script>
 </body>

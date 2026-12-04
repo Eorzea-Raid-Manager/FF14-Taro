@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문의와 제보 · 별의 기록원</title>
+<meta name="description" content="별의 기록원 문의 방법 — 오류·표기 오류·스포일러 제보, 삭제 요청">
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/legal.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head><body><div class="wrap">
+<div class="top"><a href="/">← 별의 기록원</a><nav aria-label="안내"><a href="/contact/" aria-current="page">문의</a><a href="/privacy/">개인정보 처리방침</a><a href="/notice/">팬 제작 고지</a></nav></div>
+<h1>문의와 제보</h1>
+<p class="lead">오류, 잘못된 표기, 아쉬운 점, 삭제 요청 등 무엇이든 알려 주세요. 별도의 입력 양식은 두지 않았고, 아래 두 곳으로 받습니다.</p>
+<h2><span>01</span>연락처</h2>
+<table>
+<tr><th>이메일</th><td><span class="mail"><a href="mailto:ybs8624@naver.com?subject=%5B%EB%B3%84%EC%9D%98%20%EA%B8%B0%EB%A1%9D%EC%9B%90%5D%20%EB%AC%B8%EC%9D%98">ybs8624@naver.com</a><button class="copy" type="button" data-copy="ybs8624@naver.com">주소 복사</button></span></td></tr>
+<tr><th>게임 안</th><td>서늬@톤베리 (파이널판타지14 한국 서버, 캐릭터 이름@서버)</td></tr>
+</table>
+<p>답장은 운영자가 직접 하며, 며칠 걸릴 수 있습니다.</p>
+<h2><span>02</span>이런 제보를 받습니다</h2>
+<ul>
+<li><b>화면 오류</b> — 어떤 기기와 브라우저인지, 어떤 버튼을 눌렀을 때 어떻게 보였는지 알려 주세요. 가능하면 화면을 캡처해 보내 주시면 좋습니다.</li>
+<li><b>설정·표기 오류</b> — 신 이름, 칭호, 지명 등 한국어 표기가 게임 안과 다르거나, 이야기 내용이 틀린 곳이 있으면 해당 카드 이름과 고쳐야 할 부분을 알려 주세요.</li>
+<li><b>스포일러 제보</b> — 선택한 진행도보다 앞선 이야기가 보이는 곳이 있으면 카드 이름과 선택한 진행도를 알려 주세요. 바로 가리거나 고치겠습니다.</li>
+<li><b>삭제·수정 요청</b> — 권리자나 관련 서비스 운영 측의 요청은 확인 즉시 따릅니다.</li>
+<li><b>개인정보 문의</b> — <a href="/privacy/">개인정보 처리방침</a>에 대한 문의도 같은 곳으로 보내 주세요.</li>
+</ul>
+<div class="box">문의에 생일, 연락처 등 개인정보를 적지 않으셔도 됩니다. 답장을 받을 주소 외에는 요청하지 않습니다.</div>
+<p class="meta">이 사이트는 팬이 만든 비상업 콘텐츠입니다. <a href="/notice/">팬 제작 고지</a> 보기</p>
+</div>
+<script>
+document.querySelectorAll("button.copy").forEach(function(b){
+  b.addEventListener("click", function(){
+    var t = b.getAttribute("data-copy"), old = b.getAttribute("data-l") || b.textContent;
+    b.setAttribute("data-l", old);
+    function done(ok){ b.textContent = ok ? "복사했습니다" : "복사하지 못했습니다"; setTimeout(function(){ b.textContent = old; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); }); else done(false);
+  });
+});
+</script></body></html>

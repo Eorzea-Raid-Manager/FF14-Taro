@@ -1,0 +1,26 @@
+:root { --night:#0d1117; --ink:#e8e3d4; --dim:#8d919b; --brass:#b79a5c; --line:rgba(183,154,92,.28); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 16px/1.85 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 72px; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 36px; font-size: 14px; }
+.top a { color: var(--brass); text-decoration: none; letter-spacing: .08em; }
+.top nav { display: flex; gap: 18px; }
+.top nav a[aria-current] { color: var(--ink); }
+h1 { font: 600 clamp(26px,5vw,34px)/1.35 "Noto Serif KR","Nanum Myeongjo",serif; margin: 0 0 8px; text-wrap: balance; }
+.lead { color: var(--dim); margin: 0 0 32px; }
+h2 { font: 600 19px/1.5 "Noto Serif KR","Nanum Myeongjo",serif; margin: 38px 0 8px; padding-top: 22px; border-top: 1px solid var(--line); }
+h2 span { color: var(--brass); margin-right: 10px; font-size: 15px; letter-spacing: .08em; }
+p, li { margin: 0 0 10px; }
+ul { padding-left: 1.2em; margin: 0 0 12px; }
+a { color: var(--brass); }
+.box { border-left: 2px solid var(--brass); padding: 2px 0 2px 16px; margin: 16px 0; }
+.box b { font-weight: 500; }
+.mail { display: inline-flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+button.copy { font: inherit; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line); padding: 4px 12px; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { border-color: var(--brass); }
+.meta { color: var(--dim); font-size: 14px; margin-top: 40px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 15px; }
+th, td { border-top: 1px solid var(--line); padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }
+th { color: var(--dim); font-weight: 400; width: 8.5em; }
+@media (max-width: 480px) { .top { flex-direction: column; gap: 10px; } }

@@ -3,6 +3,7 @@
 사용법(저장소 루트에서):  python tools/gen_share.py
 - prototype/index.html 을 public/index.html 로 복사하면서 주소와 OG 태그를 채웁니다.
 - 카드마다 public/c/<id>/index.html 과 public/og/<id>.png(1200x630)를 만듭니다.
+- 궁합 링크용으로 public/p/<월>-<월>/index.html 78쪽과 og/p-<월>-<월>.png 를 만듭니다(신 이름과 원소만 쓰므로 스포일러 없음).
 - 스포일러 카드(lv>=1)는 이름 대신 공통 이미지(og/spoiler.png)를 씁니다.
 - 필요한 것: python3, playwright(chromium), 한글 글꼴(Noto CJK 등)
 """
@@ -18,6 +19,9 @@ if not SRC.exists():
 PUB = ROOT / "public"
 (PUB / "og").mkdir(parents=True, exist_ok=True)
 (PUB / "c").mkdir(parents=True, exist_ok=True)
+(PUB / "p").mkdir(parents=True, exist_ok=True)
+(PUB / "app").mkdir(parents=True, exist_ok=True)
+LANDING = ROOT / "landing" / "index.html"
 
 def og_tags(title, desc, image, url):
     t, d = html.escape(title, True), html.escape(desc, True)
@@ -37,7 +41,9 @@ def short(t, n=110):
 
 src = SRC.read_text(encoding="utf-8")
 home = og_tags(cfg["siteName"], cfg["description"], f"{SITE}/og/default.png", f"{SITE}/")
-page = src.replace("<!--OG-->", home).replace('const SITE_URL = "";', f'const SITE_URL = "{SITE}";')
+FONT_LINKS = re.compile(r'<link rel="preconnect" href="https://fonts\.g[^>]*>\s*|<link href="https://fonts\.googleapis\.com[^>]*>')
+page = FONT_LINKS.sub("", src)
+page = page.replace("<!--OG-->", home + '\n<link rel="stylesheet" href="/fonts/fonts.css">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">').replace('const SITE_URL = "";', f'const SITE_URL = "{SITE}";')
 
 OG_HTML = """<!doctype html><meta charset=utf-8><style>
 html,body{margin:0;width:1200px;height:630px;background:#0d1117;color:#e8e3d4;font-family:"Noto Sans CJK KR",sans-serif}
@@ -50,7 +56,7 @@ h1{font:600 84px/1.15 "Noto Serif CJK KR",serif;margin:18px 0 12px;word-break:ke
 .b{position:absolute;left:600px;bottom:70px;font-size:24px;color:#8d919b}
 </style><div class=f></div><div class=art>%(svg)s</div>
 <div class=t><div class=n>%(n)s</div><h1>%(h)s</h1><div class=r>%(r)s</div><div class=k>%(k)s</div></div>
-<div class=b>열두 신 타로 · 팬 제작 비상업 콘텐츠</div>"""
+<div class=b>별의 기록원 · 팬 제작 비상업 콘텐츠</div>"""
 
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -67,10 +73,41 @@ with sync_playwright() as p:
         if c["lv"] == 0:
             shot(f"{c['id']}.png", c=colors[c["el"]], svg=c["svg"], n=c["num"], h=c["name"], r=f"{c['role']} · {c['major']}", k=" · ".join(c["kw"]))
     shot("spoiler.png", c="#b79a5c", svg=back.replace("viewBox=\"0 0 200 330\"", "viewBox=\"0 20 200 290\""), n="?", h="스포일러가 포함된 카드", r="이야기를 어디까지 보셨나요?", k="진행도에 맞춰 열립니다")
-    shot("default.png", c="#b79a5c", svg=back.replace("viewBox=\"0 0 200 330\"", "viewBox=\"0 20 200 290\""), n="TWELVE", h="열두 신 타로", r="파이널판타지14 팬 제작 · 비상업 · 무료", k="오늘의 카드와 내 수호신")
+    shot("default.png", c="#b79a5c", svg=back.replace("viewBox=\"0 0 200 330\"", "viewBox=\"0 20 200 290\""), n="TWELVE TAROT", h="별의 기록원", r="파이널판타지14 팬 제작 · 비상업 · 무료", k="오늘의 카드 · 내 수호신 · 궁합")
+    gods = pg.evaluate("""() => gods.map(c => ({m:c.month,id:c.id,role:c.role,num:c.num,name:c.name,el:c.el,svg: medallion(c).replace(/currentColor/g, EL[c.el].color)}))""")
+    compat = pg.evaluate("() => COMPAT")
+    ELKO = pg.evaluate("() => Object.fromEntries(Object.entries(EL).map(([k,v])=>[k,v.label]))")
+    PAIR_HTML = """<!doctype html><meta charset=utf-8><style>
+html,body{margin:0;width:1200px;height:630px;background:#0d1117;color:#e8e3d4;font-family:"Noto Sans CJK KR",sans-serif}
+.f{position:absolute;inset:24px;border:2px solid #b79a5c}.f::after{content:"";position:absolute;inset:8px;border:1px solid rgba(183,154,92,.28)}
+.a,.b2{position:absolute;top:60px;width:240px;height:240px}.a{left:260px;color:%(c1)s}.b2{right:260px;color:%(c2)s}.a svg,.b2 svg{width:100%%;height:100%%}
+.x{position:absolute;left:0;right:0;top:140px;text-align:center;font:400 54px "Noto Serif CJK KR",serif;color:#b79a5c}
+.nm{position:absolute;top:312px;width:360px;text-align:center;font:600 32px "Noto Serif CJK KR",serif}.n1{left:200px}.n2{right:200px}
+.l{position:absolute;top:362px;width:360px;text-align:center;font-size:22px;color:#8d919b}.l1{left:200px}.l2{right:200px}
+.t{position:absolute;left:0;right:0;top:430px;text-align:center}
+.ty{font:600 24px "Noto Serif CJK KR",serif;color:#b79a5c;letter-spacing:.3em}
+h1{font:600 56px/1.2 "Noto Serif CJK KR",serif;margin:8px 0 0}
+.b{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:22px;color:#8d919b}
+</style><div class=f></div><div class=a>%(s1)s</div><div class=b2>%(s2)s</div><div class=x>×</div>
+<div class="nm n1">%(n1)s</div><div class="nm n2">%(n2)s</div><div class="l l1">%(l1)s</div><div class="l l2">%(l2)s</div>
+<div class=t><div class=ty>%(ty)s</div><h1>%(h)s</h1></div><div class=b>별의 기록원 · 팬 제작 비상업 콘텐츠</div>"""
+    pairs_meta = []
+    for i in range(1, 13):
+        for j in range(i, 13):
+            A, B = gods[i-1], gods[j-1]
+            pr = next(p for p in compat["pairs"] if {p["a"], p["b"]} == {A["el"], B["el"]})
+            t = compat["types"][pr["type"]]
+            pg.set_content(PAIR_HTML % dict(c1=colors[A["el"]], c2=colors[B["el"]], s1=A["svg"], s2=B["svg"], n1=A["name"], n2=B["name"],
+                l1=ELKO[A["el"]], l2=ELKO[B["el"]], ty=t["label"], h=t["title"]))
+            pg.wait_for_timeout(80)
+            pg.screenshot(path=str(PUB / "og" / f"p-{i}-{j}.png"))
+            pairs_meta.append((i, j, A["name"], B["name"], t["label"], t["title"], pr["flavor"]))
     b.close()
 
-(PUB / "index.html").write_text(page, encoding="utf-8")
+(PUB / "app" / "index.html").write_text(page, encoding="utf-8")
+rows = "".join(f'<li><a href="/app/?c={x["id"]}"><span class="num">{html.escape(str(x["num"]))}</span><span><strong>{html.escape(x["name"])}</strong><small>{html.escape(x["role"])}</small></span><span class="el">{html.escape(ELKO[x["el"]])}</span></a></li>' for x in gods)
+land = LANDING.read_text(encoding="utf-8").replace("<!--GODS-->", rows).replace("<!--OG-->", home)
+(PUB / "index.html").write_text(land, encoding="utf-8")
 for c in data:
     spoiler = c["lv"] > 0
     title = (f"스포일러가 포함된 카드 · {cfg['siteName']}" if spoiler else f"{c['name']}, {c['role']} · {cfg['siteName']}")
@@ -84,12 +121,25 @@ for c in data:
 {og_tags(title, desc, img, url)}
 <meta name="robots" content="noindex">
 <style>body{{margin:0;background:#0d1117;color:#e8e3d4;font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;display:grid;place-items:center;min-height:100vh}}a{{color:#b79a5c}}</style>
-</head><body><p>열두 신 타로로 이동합니다. 이동하지 않으면 <a id="go" href="/">여기</a>를 누르세요.</p>
+</head><body><p>별의 기록원으로 이동합니다. 이동하지 않으면 <a id="go" href="/">여기</a>를 누르세요.</p>
 <script>
 var q = location.search.replace(/^\\?/, "");
-var to = "/?c={c['id']}" + (q ? "&" + q : "");
+var to = "/app/?c={c['id']}" + (q ? "&" + q : "");
 document.getElementById("go").href = to;
 location.replace(to);
 </script></body></html>
 """, encoding="utf-8")
-print("완료:", len(data), "장,", SITE)
+for i, j, na, nb, lab, ti, fl in pairs_meta:
+    title = f"{na} × {nb} 궁합 · {lab}, {ti} · {cfg['siteName']}"
+    desc = f"{fl} 열두 신 타로에서 두 수호신의 관계를 확인해 보세요."
+    d = PUB / "p" / f"{i}-{j}"; d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+{og_tags(title, desc, f"{SITE}/og/p-{i}-{j}.png", f"{SITE}/p/{i}-{j}/")}
+<meta name="robots" content="noindex">
+<style>body{{margin:0;background:#0d1117;color:#e8e3d4;font:16px/1.7 "Noto Sans KR","Malgun Gothic",sans-serif;display:grid;place-items:center;min-height:100vh}}a{{color:#b79a5c}}</style>
+</head><body><p>별의 기록원으로 이동합니다. 이동하지 않으면 <a href="/app/?compat={i}-{j}">여기</a>를 누르세요.</p>
+<script>location.replace("/app/?compat={i}-{j}");</script></body></html>
+""", encoding="utf-8")
+print("완료:", len(data), "장,", len(pairs_meta), "궁합,", SITE)

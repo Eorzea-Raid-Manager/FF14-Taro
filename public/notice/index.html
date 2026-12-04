@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>팬 제작 고지 · 별의 기록원</title>
+<meta name="description" content="별의 기록원은 파이널판타지14 팬이 만든 비상업 비공식 서비스입니다. 저작권·상표 표기와 이용 안내.">
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/legal.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head><body><div class="wrap">
+<div class="top"><a href="/">← 별의 기록원</a><nav aria-label="안내"><a href="/contact/">문의</a><a href="/privacy/">개인정보 처리방침</a><a href="/notice/" aria-current="page">팬 제작 고지</a></nav></div>
+<h1>팬 제작 고지</h1>
+<p class="lead">별의 기록원은 파이널판타지14 팬이 만든 무료 서비스입니다.</p>
+<h2><span>01</span>비상업 · 비공식</h2>
+<ul>
+<li>수익을 얻지 않습니다. 광고, 유료 결제, 후원 요청이 없습니다.</li>
+<li>스퀘어 에닉스와 게임 서비스 운영 측과 관계가 없는 비공식 팬 콘텐츠입니다. 공식 콘텐츠로 오해되지 않도록 표시합니다.</li>
+<li>삭제나 수정 요청을 받으면 확인 즉시 따릅니다. <a href="/contact/">문의</a></li>
+</ul>
+<h2><span>02</span>저작권과 상표</h2>
+<div class="box">
+<p>FINAL FANTASY is a registered trademark of Square Enix Holdings Co., Ltd.</p>
+<p>FINAL FANTASY XIV © SQUARE ENIX CO., LTD. All Rights Reserved.</p>
+</div>
+<p>이 사이트가 다루는 세계관, 인물, 신의 이름과 설정은 위 권리자의 저작물에서 비롯됩니다.</p>
+<h2><span>03</span>직접 만든 부분</h2>
+<ul>
+<li>카드 해석, 안내 문장, 궁합 문구는 이 서비스를 위해 새로 쓴 글입니다. 게임 안의 문장을 옮기지 않았습니다.</li>
+<li>카드 문양과 별 배경은 직접 그린 그림으로, 게임의 이미지, 영상, 음악은 쓰지 않았습니다.</li>
+<li>첫 화면의 표지 도판(천체 관측기 일러스트)은 AI로 만든 이미지입니다. 게임 속 그림이 아닙니다.</li>
+<li>타로의 아르카나 배정은 이 서비스의 해석이며, 게임의 공식 설정이 아닙니다.</li>
+</ul>
+<h2><span>04</span>스포일러</h2>
+<p>일부 카드에는 이야기 내용이 담겨 있어, 처음에 고른 진행도에 맞춰 이름까지 가려집니다. 공유 링크의 미리보기도 스포일러 카드는 가려서 보여 줍니다. 가려지지 않아야 할 곳이 보이면 <a href="/contact/">알려 주세요</a>.</p>
+<h2><span>05</span>표기에 대해</h2>
+<p>한국어 표기는 게임 안 표기를 기준으로 하려 했으나 모든 이름을 직접 대조하지는 못했습니다. 다르거나 틀린 곳은 제보해 주시면 고치겠습니다.</p>
+<h2><span>06</span>운세에 대해</h2>
+<p>카드 풀이와 궁합은 재미와 대화, 자기 돌아보기를 위한 것입니다. 중요한 결정이나 사람 사이의 판단 근거로 삼지 마세요.</p>
+<p class="meta">운영자 원병선 · <a href="/privacy/">개인정보 처리방침</a></p>
+</div>
+<script>
+document.querySelectorAll("button.copy").forEach(function(b){
+  b.addEventListener("click", function(){
+    var t = b.getAttribute("data-copy"), old = b.getAttribute("data-l") || b.textContent;
+    b.setAttribute("data-l", old);
+    function done(ok){ b.textContent = ok ? "복사했습니다" : "복사하지 못했습니다"; setTimeout(function(){ b.textContent = old; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ done(true); }, function(){ done(false); }); else done(false);
+  });
+});
+</script></body></html>
