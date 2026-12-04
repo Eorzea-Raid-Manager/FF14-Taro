@@ -63,7 +63,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 1200, "height": 630})
     pg.goto(SRC.resolve().as_uri())
     data = pg.evaluate("""() => CARDS.map(c => ({id:c.id,name:c.name,role:c.role,major:c.major,num:c.num,lv:c.lv,el:c.el,kind:c.kind,myth:c.myth,
-        kw:c.kw.up, svg: medallion(c).replace(/currentColor/g, EL[c.el].color)}))""")
+        kw:c.kw.up, kwr:c.kw.rev, t0:c.up[0].t, a0:c.up[0].a, svg: medallion(c).replace(/currentColor/g, EL[c.el].color)}))""")
     back = pg.evaluate("""() => '<svg viewBox="0 0 200 330" fill="none" stroke="#b79a5c" stroke-width="1">'+backArt(100,165,62,true)+'</svg>'""")
     colors = pg.evaluate("() => Object.fromEntries(Object.entries(EL).map(([k,v])=>[k,v.color]))")
     def shot(name, **kw):
@@ -109,7 +109,55 @@ ELC = {"얼음": "#a9cbd6", "물": "#7fa6c4", "바람": "#9fc2a4", "번개": "#d
 rows = "".join(f'<li><a href="/app/?c={x["id"]}" style="--c:{ELC.get(ELKO[x["el"]], "#b69a65")}"><span class="mo">{n:02d}</span><strong>{html.escape(x["name"])}</strong><small>{html.escape(x["role"])}</small><span class="el">{html.escape(ELKO[x["el"]])}</span></a></li>' for n, x in enumerate(gods, 1))
 land = LANDING.read_text(encoding="utf-8").replace("<!--GODS-->", rows).replace("<!--OG-->", home)
 (PUB / "index.html").write_text(land, encoding="utf-8")
+DETAIL_CSS = """:root{--night:#101522;--ink:#e8e0d0;--dim:#8a8f9b;--brass:#b69a65;--line:rgba(182,154,101,.28)}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font:18px/1.8 "Noto Serif KR","Nanum Myeongjo",serif}
+main{max-width:34em;margin:0 auto;padding:48px 22px 64px}
+.k{color:var(--brass);font-size:14px;letter-spacing:.14em;margin:0 0 8px}
+h1{font-size:34px;line-height:1.25;margin:0 0 4px;font-weight:600}
+.r{color:var(--dim);margin:0 0 22px;font-size:16px}
+.kw{color:var(--brass);margin:0 0 22px;font-size:16px}
+.b{margin:0 0 20px}
+.a{margin:0 0 26px;padding:12px 0 12px 16px;border-left:3px solid var(--brass)}
+.n{color:var(--dim);font-size:15px;margin:0 0 32px}
+.go{display:inline-block;background:var(--brass);color:var(--night);text-decoration:none;padding:13px 26px;font-size:17px}
+.go:focus-visible,.h:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.h{color:var(--dim);margin-left:18px;font-size:15px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;line-height:1.6}"""
 for c in data:
+    spoiler = c["lv"] > 0
+    if not spoiler:
+        kind = c["num"] or c["major"]
+        title = f"{c['name']}, {c['role']} · {cfg['siteName']}"
+        desc = short(c["myth"])
+        img = f"{SITE}/og/{c['id']}.png"
+        url = f"{SITE}/c/{c['id']}/"
+        d = PUB / "c" / c["id"]; d.mkdir(parents=True, exist_ok=True)
+        e = html.escape
+        (d / "index.html").write_text(f"""<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+{og_tags(title, desc, img, url)}
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>{DETAIL_CSS}</style>
+</head><body><main>
+<p class="k">{e(str(kind))}</p>
+<h1>{e(c['name'])}</h1>
+<p class="r">{e(c['role'])}</p>
+<p class="kw">{e(' · '.join(c['kw']))}</p>
+<p class="b">{e(c['t0'])}</p>
+<p class="a">{e(c['a0'])}</p>
+<p class="n">위 글은 정방향 해석의 한 예입니다. 카드를 직접 뽑으면 방향과 문장이 달라집니다.</p>
+<a class="go" id="go" href="/app/?c={c['id']}">앱에서 이 카드 열기</a><a class="h" href="/">처음으로</a>
+<footer>별의 기록원은 파이널판타지14 팬이 만든 비상업 콘텐츠이며 스퀘어 에닉스와 무관합니다.</footer>
+</main>
+<script>
+// 공유받은 리딩(?r=&v=)은 앱에서 같은 문장으로 열어 줍니다
+var q = location.search.replace(/^\\?/, "");
+if (/(^|&)(r|v)=/.test(q)) location.replace("/app/?c={c['id']}&" + q);
+</script></body></html>
+""", encoding="utf-8")
+        continue
     spoiler = c["lv"] > 0
     title = (f"스포일러가 포함된 카드 · {cfg['siteName']}" if spoiler else f"{c['name']}, {c['role']} · {cfg['siteName']}")
     desc = ("이야기를 어디까지 보셨나요? 진행도에 맞춰 열리는 카드입니다." if spoiler else short(c["myth"]))
